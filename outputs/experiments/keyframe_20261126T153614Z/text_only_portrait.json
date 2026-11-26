@@ -1,0 +1,28 @@
+{
+  "step": "text_only_portrait",
+  "shot_id": "shot_08",
+  "model": "@cf/black-forest-labs/flux-2-klein-4b",
+  "prompt": "Cristóvão da Gama commands his troops from the front in Portuguese armour amid smoke and mud, clutching his injured arm, dramatic lighting, historically grounded, photorealistic, no text.",
+  "requested": {
+    "width": 720,
+    "height": 1280,
+    "seed": 1008
+  },
+  "actual": {
+    "width": 720,
+    "height": 1280
+  },
+  "dimensions_match": true,
+  "latency_s": 10.858,
+  "estimate": {
+    "output_tiles": 6,
+    "input_tiles": 0,
+    "neurons_estimate": 156.3,
+    "cost_usd_estimate": 0.001719,
+    "tiling_rule": "ceil(width/512) * ceil(height/512) per image (assumed; not stated by Cloudflare)"
+  },
+  "references": [],
+  "output_file": "text_only_portrait.png",
+  "output_sha256": "a289ae521d2b1f9b1913b9de72716d5a165195728da8895ff39e5c209cfe460f",
+  "generated_at": "2026-11-26T15:36:34+00:00"
+}

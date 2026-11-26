@@ -1,0 +1,7 @@
+[
+  {
+    "step": "character_reference",
+    "status": "failure",
+    "error": "TransientError: gave up after 3 attempts: network error or timeout: SSLError"
+  }
+]

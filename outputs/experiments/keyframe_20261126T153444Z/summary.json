@@ -1,0 +1,7 @@
+[
+  {
+    "step": "character_reference",
+    "status": "failure",
+    "error": "PermanentError: HTTP 400: {\"errors\":[{\"message\":\"AiError: AiError: Your output has been flagged. Please choose another prompt / input image combination (686f7a0c-e720-4493-8760-6e55e2362cf5)\",\"code\":3030}],\"success\":false,\"result\":{},\"messages\":[]}"
+  }
+]

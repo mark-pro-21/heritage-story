@@ -98,3 +98,10 @@ No period description of his appearance was found. The look (clean-shaven, grey-
 2. Check the Castanhoso quotations against a printed page or a clean digitised copy before publication.
 3. Decide whether the "160 heads" claim appears in the film (it does not at present).
 4. Find a source on 16th-century Ethiopian royal dress if you want a more specific reference.
+
+## Prompt change: character reference (approved 2026-11-26)
+
+- **What changed:** `style.character_references` entry `cristovao_da_gama`, field `prompt_en` only. The text now describes a neutral head-and-shoulders portrait (no weapons, no armour, no violence).
+- **Why:** the first live experiment call (`character_reference`, 384×384) returned HTTP 400, code 3030, "Your output has been flagged" from Cloudflare's content-safety filter. The failure is recorded in `runs.jsonl` and in `outputs/experiments/keyframe_20261126T153444Z/`. The previous prompt is kept in this paragraph for the record: it described Cristóvão in "16th-century Portuguese military clothing and armour".
+- **Scope:** only the character-reference prompt changed. The other 12 shots, the narration, and the subtitles are unchanged. Shot 8's image prompt still mentions a wounded commander, and it may be flagged in a later step.
+- **Historical status:** the prompt describes appearance only. It makes no historical claim, so the fact-check statuses are unchanged.

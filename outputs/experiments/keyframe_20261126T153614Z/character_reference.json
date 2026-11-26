@@ -1,0 +1,28 @@
+{
+  "step": "character_reference",
+  "shot_id": "character",
+  "model": "@cf/black-forest-labs/flux-2-klein-4b",
+  "prompt": "A realistic head-and-shoulders portrait of a Portuguese man in his mid-twenties, dark shoulder-length hair, a short well-groomed beard, wearing a plain dark historical doublet with a simple collar. Neutral grey background, natural facial expression, realistic skin texture, cinematic historical portrait photography, consistent character appearance, no weapons, no armour, no violence.",
+  "requested": {
+    "width": 384,
+    "height": 384,
+    "seed": 7001
+  },
+  "actual": {
+    "width": 384,
+    "height": 384
+  },
+  "dimensions_match": true,
+  "latency_s": 9.176,
+  "estimate": {
+    "output_tiles": 1,
+    "input_tiles": 0,
+    "neurons_estimate": 26.05,
+    "cost_usd_estimate": 0.000287,
+    "tiling_rule": "ceil(width/512) * ceil(height/512) per image (assumed; not stated by Cloudflare)"
+  },
+  "references": [],
+  "output_file": "character_reference.png",
+  "output_sha256": "dd8cfb756564383351028b49559714666b004257f908075604e0e2932dbbd48b",
+  "generated_at": "2026-11-26T15:36:23+00:00"
+}
