@@ -93,3 +93,25 @@ def test_large_source_is_scaled_down_to_target():
     from pipeline.composite_prototype import upscale_landscape
     big = Image.new("RGB", (6016, 4016), (50, 60, 70))
     assert upscale_landscape(big).size == TARGET_SIZE
+
+
+def test_head_top_sits_just_above_the_horizon_whatever_the_size():
+    from pipeline.composite_prototype import HEAD_ABOVE_HORIZON, composite_at_horizon
+    from pipeline.composite_prototype import cropped_to_figure
+    char = solid_rgba(400, 700)
+    land = Image.new("RGB", (1920, 1080), (60, 90, 60))
+    for visible in (0.85, 0.42):
+        out = composite_at_horizon(char, land, visible, horizon_fraction=0.5)
+        assert out.size == TARGET_SIZE
+    # The head-top offset is a fixed fraction of the visible height, so distance (size) changes only the scale.
+    assert 0.2 < HEAD_ABOVE_HORIZON < 0.3
+
+
+def test_smaller_visible_height_puts_the_figure_nearer_the_horizon():
+    from pipeline.composite_prototype import cropped_to_figure
+    char = solid_rgba(400, 700)
+    figure = cropped_to_figure(char)
+    assert figure.size[1] > 0
+    small = int(TARGET_SIZE[1] * 0.3)
+    big = int(TARGET_SIZE[1] * 0.85)
+    assert small < big

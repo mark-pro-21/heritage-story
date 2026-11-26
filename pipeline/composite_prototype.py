@@ -124,41 +124,97 @@ def fade_bottom(alpha: Image.Image, fade_px: int = 60) -> Image.Image:
     return Image.fromarray((arr * ramp[:, None]).astype(_np.uint8), mode="L")
 
 
+# Physical model for depth placement (eye-level camera, standing adult):
+# - the visible cut-out runs from the top of the head to the waist. That is about 0.445 of a full figure.
+# - the top of the head sits about 0.2 m above a 1.6 m eye line, i.e. 0.11 of a 1.8 m figure above the horizon.
+# So the head top lies HEAD_ABOVE_HORIZON * visible height above the horizon, whatever the distance.
+VISIBLE_FRACTION_OF_FIGURE = 0.445
+HEAD_ABOVE_HORIZON = 0.11 / VISIBLE_FRACTION_OF_FIGURE  # about 0.247 of visible height
+FEET_BELOW_HORIZON = 0.89  # feet sit this fraction of a full figure height below the horizon
+
+
+def _paste(
+    frame: Image.Image,
+    char_rgba: Image.Image,
+    left: int,
+    top: int,
+    frame_size: tuple[int, int],
+    feet_y: int | None = None,
+    shadow_width: int | None = None,
+) -> Image.Image:
+    """Colour-match, shadow and paste a character at an explicit position. Shared by all placements."""
+    x0, x1 = max(0, left), min(frame_size[0], left + char_rgba.width)
+    y0, y1 = max(0, top), min(frame_size[1], top + char_rgba.height)
+    alpha = np.asarray(char_rgba.split()[3]).astype(np.float32) / 255.0
+    rgb = np.asarray(char_rgba.convert("RGB"))
+    bg_patch = np.asarray(frame.convert("RGB"))[y0:y1, x0:x1]
+    rgb = match_colour(rgb, alpha, bg_patch)
+
+    if feet_y is None:
+        feet_y = top + char_rgba.height - 4
+    if shadow_width is None:
+        shadow_width = char_rgba.width
+    if 0 <= feet_y < frame_size[1]:
+        shadow = ground_shadow(frame_size, left + char_rgba.width // 2, feet_y, shadow_width)
+        shadow_layer = Image.new("RGBA", frame_size, (0, 0, 0, 0))
+        shadow_layer.putalpha(shadow)
+        frame = Image.alpha_composite(frame.convert("RGBA"), shadow_layer)
+
+    char_layer = Image.fromarray(rgb).convert("RGBA")
+    char_layer.putalpha(char_rgba.split()[3].filter(ImageFilter.GaussianBlur(radius=0.8)))
+    layer = Image.new("RGBA", frame_size, (0, 0, 0, 0))
+    layer.paste(char_layer, (left, top), char_layer)
+    return Image.alpha_composite(frame.convert("RGBA"), layer).convert("RGB")
+
+
 def composite(
     character_rgba: Image.Image,
     landscape_rgb: Image.Image,
     placement: Placement = DEFAULT_PLACEMENT,
     frame_size: tuple[int, int] = TARGET_SIZE,
 ) -> Image.Image:
+    """Original placement (used by the validation round). Kept unchanged for comparison."""
     frame = upscale_landscape(landscape_rgb, frame_size).convert("RGBA")
     char = scale_character(character_rgba.convert("RGBA"), frame_size, placement)
-    cleaned = fade_bottom(clean_alpha(char.split()[3]))
-    char.putalpha(cleaned)
+    char.putalpha(fade_bottom(clean_alpha(char.split()[3])))
     left, top = placement_box(char.size, frame_size, placement)
+    return _paste(frame, char, left, top, frame_size)
 
-    rgb = np.asarray(char.convert("RGB"))
-    alpha = np.asarray(char.split()[3]).astype(np.float32) / 255.0
 
-    # Background patch: the landscape behind the character's torso, clipped to the frame.
-    x0, x1 = max(0, left), min(frame_size[0], left + char.width)
-    y0, y1 = max(0, top), min(frame_size[1], top + char.height)
-    bg_patch = np.asarray(frame.convert("RGB"))[y0:y1, x0:x1]
-    rgb = match_colour(rgb, alpha, bg_patch)
+def cropped_to_figure(character_rgba: Image.Image) -> Image.Image:
+    """Trim empty margins so the cut-out's bounding box is the visible figure."""
+    box = clean_alpha(character_rgba.convert("RGBA").split()[3]).getbbox()
+    return character_rgba.convert("RGBA").crop(box) if box else character_rgba.convert("RGBA")
 
-    # Shadow first, then the character on top.
-    feet_x = left + char.width // 2
-    feet_y = top + char.height - 4
-    shadow = ground_shadow(frame_size, feet_x, feet_y, char.width)
-    shadow_alpha = Image.new("RGBA", frame_size, (0, 0, 0, 0))
-    shadow_alpha.putalpha(shadow)
-    frame = Image.alpha_composite(frame, shadow_alpha)
 
-    char_layer = Image.fromarray(rgb).convert("RGBA")
-    feathered = char.split()[3].filter(ImageFilter.GaussianBlur(radius=0.8))
-    char_layer.putalpha(feathered)
-    layer = Image.new("RGBA", frame_size, (0, 0, 0, 0))
-    layer.paste(char_layer, (left, top), char_layer)
-    return Image.alpha_composite(frame, layer).convert("RGB")
+def composite_at_horizon(
+    character_rgba: Image.Image,
+    landscape_rgb: Image.Image,
+    visible_height_fraction: float,
+    horizon_fraction: float,
+    frame_size: tuple[int, int] = TARGET_SIZE,
+) -> Image.Image:
+    """Place the figure by the physical model: size sets distance, the horizon sets the depth plane.
+
+    visible_height_fraction: figure's visible height (head to waist) as a fraction of the frame height.
+    horizon_fraction: the landscape's horizon line as a fraction of the frame height (a visual estimate).
+    """
+    fw, fh = frame_size
+    frame = upscale_landscape(landscape_rgb, frame_size).convert("RGBA")
+    figure = cropped_to_figure(character_rgba)
+    visible_h = int(round(fh * visible_height_fraction))
+    scale = visible_h / figure.height
+    figure = figure.resize((max(1, int(figure.width * scale)), visible_h), Image.LANCZOS)
+    figure = figure.copy()
+    figure.putalpha(fade_bottom(clean_alpha(figure.split()[3]), fade_px=max(8, visible_h // 12)))
+
+    horizon_px = horizon_fraction * fh
+    top = int(round(horizon_px - HEAD_ABOVE_HORIZON * visible_h))
+    left = int(round(fw * 0.5 - figure.width / 2))
+    full_figure_h = visible_h / VISIBLE_FRACTION_OF_FIGURE
+    feet_y = int(round(horizon_px + FEET_BELOW_HORIZON * full_figure_h))
+    shadow_width = int(round(figure.width * 1.1))
+    return _paste(frame, figure, left, top, frame_size, feet_y=feet_y, shadow_width=shadow_width)
 
 
 def before_after(original: Image.Image, result: Image.Image, label_left: str, label_right: str) -> Image.Image:

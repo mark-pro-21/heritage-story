@@ -106,3 +106,41 @@ The compositing workflow is **repeatable as a process** across three landscapes 
 - `outputs/prototype/character_cutout_u2net.png`, `character_mask_u2net.png`: extracted character
 - `outputs/prototype/edge_check_helmet_u2netp_vs_u2net.png`: edge comparison at full resolution
 - `outputs/prototype/ATTRIBUTION.md`: attribution lines for each composite
+
+## 8. Experiments A and B: scale and depth (2026-11-26, local only)
+
+### 8.1 Method
+
+The placement now follows a simple physical model, implemented in `composite_at_horizon()`:
+- An eye-level camera at 1.6 m, and a standing adult of 1.8 m. The top of the head sits about 0.11 of a full figure height above the horizon, and the feet about 0.89 below it.
+- The cut-out is head to waist, which is about 0.445 of a full figure. So the visible height sets the distance, and the head top sits 0.247 of the visible height above the horizon, whatever the distance.
+- The horizon line for each landscape is a visual estimate, drawn on `outputs/prototype/scale_depth/horizon_estimates_check.png` for review.
+
+Horizon estimates (fraction of frame height): Lake Hashenge 0.47, Gheralta Massif 02 0.58, Gheralta Massif 01 0.60, Tigray Escarpment 0.40. The escarpment was first estimated at 0.45, which sat on the foreground ledge. It was revised to 0.40 after the check sheet showed the distant ridge base at that height. The earlier grid at 30–85% has been discarded, because those sizes did not represent distance.
+
+### 8.2 Sizes tested (visible head-to-waist height, as a fraction of the frame)
+
+| Visible | Full figure (approx.) | Reading |
+|---|---|---|
+| 12% | about 27% of frame | Closest acceptable; the figure is clearly a person in the scene |
+| 8% | about 18% | Medium distance; the most believable on the Gheralta backgrounds |
+| 5% | about 11% | Distant figure; sits on the plain |
+| 3% | about 7% | Too small to read; nearly disappears |
+
+### 8.3 Findings
+
+- **Scale:** the 5–8% range gives believable distance on the Gheralta backgrounds. Above 12% the figure reads as a close subject; below 3% it is lost.
+- **Depth:** placing the feet below the horizon by the physical model gives a clear ground plane on the Gheralta backgrounds. The figure no longer reads as floating in front of the landscape.
+- **Lake Hashenge:** the feet fall on the water at this horizon. A distant figure there would need to stand on the far shore or on land. This needs a land mask, not just a horizon.
+- **Tigray Escarpment:** at 12% the figure is on the cliff ledge. Smaller sizes sit on the distant valley floor, which reads well.
+- **Limits:** the horizon lines are estimates, so depth accuracy depends on them. The cut-out is waist-up, so real ground contact and foot shadows cannot be shown. Lighting direction (Experiment C) and shadow matching (Experiment D) are not yet addressed in this iteration.
+
+### 8.4 Outputs
+
+- `outputs/prototype/scale_depth/scale_depth_grid_4x4.png`: four landscapes by four sizes
+- `outputs/prototype/scale_depth/horizon_estimates_check.png`: horizon estimates for review
+- `outputs/prototype/scale_depth/<landscape>_visibleNN.png`: each composite at full resolution
+
+### 8.5 Recommendation
+
+Use 5–8% visible height for distant figures on the Gheralta and escarpment backgrounds. Do not use the lake background for a distant figure until a land mask is added. Next: light-direction matching (C), then shadow matching (D), each judged against these same placements.
