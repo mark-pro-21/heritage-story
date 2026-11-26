@@ -1,0 +1,46 @@
+[
+  {
+    "step": "shot8_historical_portrait",
+    "status": "success",
+    "requested": {
+      "width": 720,
+      "height": 1280,
+      "seed": 1008
+    },
+    "actual": {
+      "width": 720,
+      "height": 1280
+    },
+    "dimensions_match": true,
+    "latency_s": 6.924,
+    "estimate": {
+      "output_tiles": 6,
+      "input_tiles": 1,
+      "neurons_estimate": 161.67,
+      "cost_usd_estimate": 0.001778,
+      "tiling_rule": "ceil(width/512) * ceil(height/512) per image (assumed; not stated by Cloudflare)"
+    }
+  },
+  {
+    "step": "shot8_historical_landscape",
+    "status": "success",
+    "requested": {
+      "width": 1280,
+      "height": 720,
+      "seed": 1008
+    },
+    "actual": {
+      "width": 1280,
+      "height": 720
+    },
+    "dimensions_match": true,
+    "latency_s": 8.328,
+    "estimate": {
+      "output_tiles": 6,
+      "input_tiles": 1,
+      "neurons_estimate": 161.67,
+      "cost_usd_estimate": 0.001778,
+      "tiling_rule": "ceil(width/512) * ceil(height/512) per image (assumed; not stated by Cloudflare)"
+    }
+  }
+]

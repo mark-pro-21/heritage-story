@@ -29,3 +29,11 @@ Planned experiments (proposals, not results):
 3. Amharic narration pacing: measured audio length against the 7 to 7.5 second shot length.
 4. Subtitle timing: one long subtitle per scene versus per-phrase subtitles.
 5. Cache invalidation: change one shot prompt and confirm only that shot and the export regenerate.
+
+## EXP-02: shot 8 historical prompt (completed, 2 calls)
+
+- **Hypothesis:** a more specific 1540s Portuguese equipment description improves historical accuracy while keeping the character reference's face, hair and beard.
+- **Change:** prompt only, from the earlier shot 8 wording to a description with a plain open-faced morion, buff coat with breastplate, bandolier with powder flasks and cross-hilt sword, and no gems, crests or modern items. Same character reference (`keyframe_20261126T153614Z/character_reference.png`), same seed (1008), 720×1280 and 1280×720.
+- **Actual result:** both calls succeeded; actual sizes matched the requests; latency 6.92 s and 8.33 s; no content-safety rejection.
+- **Evidence:** `outputs/experiments/shot8_historical_20261126T153948Z/` (two PNGs, two metadata JSONs, `summary.json`), and the matching lines in `runs.jsonl`.
+- **Conclusion:** equipment is clearly more plausible for the 1540s (plain helmet, no gems, no modern items). Two limits remain. The landscape reads as a generic highland, not clearly Ethiopian. Character identity is only loosely similar to the reference: hair is hidden under the helmet, and the face doesn't match closely. The storyboard was not changed, and shot 8 remains `draft`.

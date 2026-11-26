@@ -86,21 +86,23 @@ def sha256_of(path: Path) -> str:
 def run_experiment(
     client,
     *,
-    character_prompt: str,
-    shot_prompt: str,
+    character_prompt: str = "",
+    shot_prompt: str = "",
     out_dir: Path,
     runs_path: Path,
     daily_limit: int,
     max_retries: int,
     max_calls: int = MAX_EXPERIMENT_CALLS,
+    plan: list[Step] | None = None,
+    reference_path: Path | None = None,
     sleep: Callable[[float], None] = time.sleep,
 ) -> list[dict]:
+    """Run a plan of steps. `reference_path` supplies an existing reference image for steps that need one."""
     out_dir.mkdir(parents=True, exist_ok=True)
     summaries: list[dict] = []
-    reference_path: Path | None = None
     calls = {"sent": 0}  # every call actually sent, retries included, across the whole run
 
-    for step in build_plan(character_prompt, shot_prompt):
+    for step in (plan if plan is not None else build_plan(character_prompt, shot_prompt)):
         refs: list[ReferenceImage] = []
         if step.use_character_reference:
             if reference_path is None:

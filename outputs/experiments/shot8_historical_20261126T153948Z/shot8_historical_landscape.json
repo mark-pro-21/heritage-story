@@ -1,0 +1,35 @@
+{
+  "step": "shot8_historical_landscape",
+  "shot_id": "shot_08",
+  "model": "@cf/black-forest-labs/flux-2-klein-4b",
+  "prompt": "Cinematic historical photograph of the same man as the reference portrait: dark shoulder-length hair, short well-groomed beard, serious expression, same face. He is a 16th-century Portuguese infantry officer in the 1540s Ethiopian Highlands, on a muddy battlefield near Lake Ashenge. He wears period-accurate equipment: a plain open-faced steel morion helmet with no decoration, a steel breastplate over a buff leather coat, a leather bandolier with powder flasks, and a plain sword with a simple cross-hilt. A discreet bandage is on one forearm. No gems, no crests, no fantasy elements, no modern items. Background: highland hills, Ethiopian and Adal soldiers in period clothing with spears and shields, matchlock smoke, distant figures. Dramatic natural lighting, realistic textures, photorealistic, no text, no logos, no gore.",
+  "requested": {
+    "width": 1280,
+    "height": 720,
+    "seed": 1008
+  },
+  "actual": {
+    "width": 1280,
+    "height": 720
+  },
+  "dimensions_match": true,
+  "latency_s": 8.328,
+  "estimate": {
+    "output_tiles": 6,
+    "input_tiles": 1,
+    "neurons_estimate": 161.67,
+    "cost_usd_estimate": 0.001778,
+    "tiling_rule": "ceil(width/512) * ceil(height/512) per image (assumed; not stated by Cloudflare)"
+  },
+  "references": [
+    {
+      "file": "character_reference.png",
+      "sha256": "dd8cfb756564383351028b49559714666b004257f908075604e0e2932dbbd48b",
+      "width": 384,
+      "height": 384
+    }
+  ],
+  "output_file": "shot8_historical_landscape.png",
+  "output_sha256": "3297ead5a5065e4667a8cf520b3cc7921b66fd90299984852dafab207f3c2b58",
+  "generated_at": "2026-11-26T15:40:03+00:00"
+}
