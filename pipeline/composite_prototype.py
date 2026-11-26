@@ -33,8 +33,23 @@ class Placement:
 DEFAULT_PLACEMENT = Placement(height_fraction=0.92, center_x_fraction=0.5, bottom_fraction=0.97)
 
 
+def crop_to_aspect(image: Image.Image, aspect: float) -> Image.Image:
+    """Centre-crop to the given width/height ratio. Never adds pixels."""
+    w, h = image.size
+    if w / h > aspect:  # too wide: trim the sides
+        new_w = int(round(h * aspect))
+        left = (w - new_w) // 2
+        return image.crop((left, 0, left + new_w, h))
+    new_h = int(round(w / aspect))  # too tall: trim top and bottom
+    top = (h - new_h) // 2
+    return image.crop((0, top, w, top + new_h))
+
+
 def upscale_landscape(landscape: Image.Image, size: tuple[int, int] = TARGET_SIZE) -> Image.Image:
-    return landscape.convert("RGB").resize(size, Image.LANCZOS)
+    """Crop to the target aspect ratio first, then resize. Large sources are scaled down, small ones up."""
+    rgb = landscape.convert("RGB")
+    cropped = crop_to_aspect(rgb, size[0] / size[1])
+    return cropped.resize(size, Image.LANCZOS)
 
 
 def scale_character(character: Image.Image, frame_size: tuple[int, int], placement: Placement) -> Image.Image:
@@ -89,7 +104,7 @@ def ground_shadow(frame_size: tuple[int, int], feet_x: int, feet_y: int, width: 
     return layer.filter(ImageFilter.GaussianBlur(radius=max(3, ry // 2)))
 
 
-def clean_alpha(alpha: Image.Image, erode_px: int = 3) -> Image.Image:
+def clean_alpha(alpha: Image.Image, erode_px: int = 1) -> Image.Image:
     """Erode the mask slightly to remove background fringe, then keep only solid-enough pixels."""
     from PIL import ImageFilter as _F
 

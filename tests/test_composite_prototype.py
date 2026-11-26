@@ -73,3 +73,23 @@ def test_before_after_puts_both_images_side_by_side():
     sheet = before_after(a, b, "original", "composite")
     assert sheet.height == 390
     assert sheet.width > 2 * 640
+
+
+def test_wide_panorama_is_cropped_not_stretched():
+    from pipeline.composite_prototype import crop_to_aspect
+    pano = Image.new("RGB", (3511, 1080), (10, 10, 10))
+    cropped = crop_to_aspect(pano, 16 / 9)
+    assert cropped.size == (1920, 1080)  # 16:9 at the original height, no added pixels
+
+
+def test_tall_source_is_cropped_top_and_bottom():
+    from pipeline.composite_prototype import crop_to_aspect
+    tall = Image.new("RGB", (800, 1000), (10, 10, 10))
+    cropped = crop_to_aspect(tall, 16 / 9)
+    assert cropped.size == (800, 450)
+
+
+def test_large_source_is_scaled_down_to_target():
+    from pipeline.composite_prototype import upscale_landscape
+    big = Image.new("RGB", (6016, 4016), (50, 60, 70))
+    assert upscale_landscape(big).size == TARGET_SIZE

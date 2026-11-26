@@ -66,3 +66,43 @@ Outputs in `outputs/prototype/`:
 
 - The landscape is CC BY-SA 3.0. Any published use must credit **Melakuweb**, link to the licence (https://creativecommons.org/licenses/by-sa/3.0), and state that the image was modified. The composite is a derivative and must be shared under CC BY-SA 3.0 or a compatible licence.
 - The character is AI-generated, and the final film's end card must say so.
+
+## 7. Validation iteration (2026-11-26, local only, no Cloudflare calls)
+
+### 7.1 Changes made in this iteration
+
+| Item | Before | After |
+|---|---|---|
+| Segmentation model | `u2netp` (4.6 MB, smaller, less precise) | `u2net` (176 MB), downloaded and used. Mask overlap with `u2netp` is 97.4% by area. |
+| Mask erosion | 3 px, which thinned the silhouette | 1 px. The helmet and shoulder edges stay intact. |
+| Landscape sizing | Scaled the whole image to 16:9 (distorts non-16:9 sources) | Centre-crop to 16:9 first, then resize. Large sources are scaled down, never up. |
+| Attribution | Single landscape | Per-asset records in `outputs/prototype/sources/LANDSCAPE_SOURCE.md` and per-composite lines in `outputs/prototype/ATTRIBUTION.md` |
+
+### 7.2 Landscapes tested (four, same character, same placement)
+
+| Landscape | Source | Original size | Licence | Visual result |
+|---|---|---|---|---|
+| Lake Hashenge, Ofla | Melakuweb, 2018 | 712×469 (below target; upscaled) | CC BY-SA 3.0 | Lake and terraced fields read well. Soft background. Pale sky makes the figure look a little warmer than the scene. |
+| Gheralta Massif 02 | Bernard Gagnon | 2993×2076 | CC BY-SA 3.0 | Strong Tigray identity: the rock spire and acacia-type trees. Best match of the four. |
+| Gheralta Massif 01 | Bernard Gagnon | 3511×1080 (panoramic, cropped) | CC BY-SA 3.0 | Red sandstone escarpment and a bright, overcast sky. The figure's lighting fits the sky well. |
+| Tigray Escarpment | Rod Waddington | 6016×4016 | CC BY-SA 2.0 Generic | Cool, blue-grey light and deep valleys. The warm figure stands out most against this background. |
+
+### 7.3 Findings
+
+- **Repeatability of the mechanics:** all four composites were produced from one command with the same placement. Nothing failed, and the figure's edges, bottom fade and placement behaved the same across backgrounds.
+- **Visual quality varies by background:** the Gheralta backgrounds read best. The Tigray Escarpment's cool light is the clearest colour mismatch.
+- **Scale still too large:** the figure is a close-up against wide, distant landscapes. This is the main realism problem left, and it is not fixed by colour matching.
+- **Lighting not solved:** colour matching is a mean and spread shift, not a light-direction match. Shadows are soft ground ellipses, not cast by the scene's light.
+- **Historical identity:** the Gheralta and Tigray backgrounds are geographically plausible for the campaign. The figure's costume is still unverified (see COSTUME_REFERENCES.md).
+
+### 7.4 Verdict
+
+The compositing workflow is **repeatable as a process** across three landscapes with the same settings, and it is a clear improvement on the generic highland. It is **not production-ready**. Before it can be, it needs: scale and depth correction (smaller figure or lower camera position), a light-direction match rather than colour statistics, and a costume reference that is verified against sources.
+
+### 7.5 Outputs
+
+- `outputs/prototype/validation_u2net_sheet.png`: four composites, contact sheet (u2net)
+- `outputs/prototype/composite_u2net_*.png`: four full-resolution composites
+- `outputs/prototype/character_cutout_u2net.png`, `character_mask_u2net.png`: extracted character
+- `outputs/prototype/edge_check_helmet_u2netp_vs_u2net.png`: edge comparison at full resolution
+- `outputs/prototype/ATTRIBUTION.md`: attribution lines for each composite
