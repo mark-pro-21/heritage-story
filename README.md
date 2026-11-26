@@ -31,7 +31,7 @@ Fill in `.env` with your own keys. `.env` is git-ignored. Never commit it.
 You never need to paste a token into chat. Add it on your own machine:
 
 1. Find your **account ID** in the Cloudflare dashboard (the Workers AI page or the account home page).
-2. Create an **API token** at <https://dash.cloudflare.com/profile/api-tokens> with the Workers AI permission only. Copy it once, when it is shown.
+2. Create an **API token** at <https://dash.cloudflare.com/profile/api-tokens>. If you build a custom token, give it the two Workers AI permissions named **Workers AI - Read** and **Workers AI - Edit**, and nothing else. Copy the token once, when it is shown. Cloudflare will not show it again.
 3. In the project folder, copy the template and edit it in a text editor:
    ```powershell
    copy .env.example .env
@@ -43,6 +43,11 @@ You never need to paste a token into chat. Add it on your own machine:
    CLOUDFLARE_API_TOKEN=your-token
    ```
 5. Save the file. `.env` is listed in `.gitignore`. Check with `git check-ignore -v .env`, which should print a match.
+6. Check the setup without showing the token:
+   ```powershell
+   python -m pipeline.config
+   ```
+   It should print `Cloudflare account ID: set` and `Cloudflare API token:  set`. It exits with status 0 when both are set, and 1 otherwise.
 
 Real environment variables override `.env`, so you can also set them per session with `$env:CLOUDFLARE_API_TOKEN = "..."` in PowerShell. The token is never printed, logged, or written to `runs.jsonl`.
 

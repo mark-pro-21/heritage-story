@@ -89,3 +89,28 @@ def load_settings(env: Mapping[str, str] | None = None, env_file: Path | None = 
         cloudflare_account_id=values.get("CLOUDFLARE_ACCOUNT_ID") or None,
         cloudflare_api_token=values.get("CLOUDFLARE_API_TOKEN") or None,
     )
+
+
+def main() -> int:
+    """Print which settings are present. Never prints a credential value."""
+    import sys
+
+    settings = load_settings(env_file=DEFAULT_ENV_FILE)
+    source = "environment variables and .env" if DEFAULT_ENV_FILE.exists() else "environment variables (no .env file found)"
+    print(f"Configuration source: {source}")
+    print(f"  Cloudflare account ID: {'set' if settings.cloudflare_account_id else 'NOT SET'}")
+    print(f"  Cloudflare API token:  {'set' if settings.cloudflare_api_token else 'NOT SET'}")
+    print(f"  Daily neuron limit:    {settings.daily_neuron_limit}")
+    print(f"  Max retries:           {settings.max_retries}")
+    print(f"  Request timeout (s):   {settings.request_timeout_seconds}")
+    if not settings.has_cloudflare_credentials():
+        print("Credentials are missing. See the README section 'Adding the Cloudflare credentials'.")
+        return 1
+    print("Credentials are present. Values are not displayed.")
+    return 0
+
+
+if __name__ == "__main__":
+    import sys
+
+    sys.exit(main())

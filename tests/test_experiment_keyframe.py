@@ -159,8 +159,8 @@ def test_full_run_through_real_client_never_writes_the_token(tmp_path):
     token = "SECRET-TOKEN-DO-NOT-LOG-9f3a"
 
     class SessionReturningImages:
-        def post(self, url, headers, data, files, timeout):
-            width, height = int(data["width"]), int(data["height"])
+        def post(self, url, headers, files, timeout):
+            width, height = int(files["width"][1]), int(files["height"][1])
             encoded = base64.b64encode(png_bytes(width, height)).decode("ascii")
 
             class R:

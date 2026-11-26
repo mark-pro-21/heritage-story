@@ -129,9 +129,12 @@ class FluxKleinClient:
         validate_request(width, height, refs)
 
         fields = build_form_fields(prompt, width, height, seed, guidance)
-        files = {}
+        # Every part goes in `files` as (None, value) for text fields. requests only sends
+        # multipart/form-data when `files` is set; with `data` alone it would send
+        # application/x-www-form-urlencoded, which the documented API does not expect.
+        multipart = {name: (None, value) for name, value in fields.items()}
         for index, ref in enumerate(refs):
-            files[f"input_image_{index}"] = (ref.path.name, ref.path.read_bytes(), "image/png")
+            multipart[f"input_image_{index}"] = (ref.path.name, ref.path.read_bytes(), "image/png")
 
         headers = {"Authorization": f"Bearer {self._api_token}"}  # never logged, never stored
 
@@ -140,8 +143,7 @@ class FluxKleinClient:
             response = self._session.post(
                 self.endpoint,
                 headers=headers,
-                data=fields,
-                files=files or None,
+                files=multipart,
                 timeout=self._timeout,
             )
         except (requests.Timeout, requests.ConnectionError) as exc:

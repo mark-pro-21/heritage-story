@@ -46,11 +46,21 @@ class FakeSession:
         self.raise_exc = raise_exc
         self.calls = []
 
-    def post(self, url, headers, data, files, timeout):
-        self.calls.append({"url": url, "headers": headers, "data": data, "files": files, "timeout": timeout})
+    def post(self, url, headers, files, timeout):
+        self.calls.append({"url": url, "headers": headers, "files": files, "timeout": timeout})
         if self.raise_exc is not None:
             raise self.raise_exc
         return self.responses.pop(0)
+
+
+def text_fields(call):
+    """Text parts of a multipart request: {name: value}."""
+    return {name: part[1] for name, part in call["files"].items() if part[0] is None}
+
+
+def input_images(call):
+    """Names of the reference-image parts, in order."""
+    return [name for name, part in call["files"].items() if part[0] is not None]
 
 
 def ok_response(width=720, height=1280):
@@ -77,8 +87,8 @@ def test_text_only_request_sends_prompt_and_size_and_no_files():
     result = client.generate("a portrait", 720, 1280, seed=1008)
 
     call = session.calls[0]
-    assert call["data"] == {"prompt": "a portrait", "width": "720", "height": "1280", "seed": "1008"}
-    assert call["files"] is None
+    assert text_fields(call) == {"prompt": "a portrait", "width": "720", "height": "1280", "seed": "1008"}
+    assert input_images(call) == []
     assert result.width == 720 and result.height == 1280  # dimensions read from the returned image
 
 
@@ -98,7 +108,7 @@ def test_reference_image_is_sent_as_input_image_0(reference):
     result = client.generate("the same man, portrait", 720, 1280, references=[reference])
 
     files = session.calls[0]["files"]
-    assert list(files) == ["input_image_0"]
+    assert input_images(session.calls[0]) == ["input_image_0"]
     assert files["input_image_0"][0] == "character.png"
     assert files["input_image_0"][2] == "image/png"
     assert result.references == [reference]
@@ -112,7 +122,7 @@ def test_multiple_references_are_numbered_in_order(tmp_path):
         refs.append(read_reference(p))
     session = FakeSession([ok_response()])
     FluxKleinClient(ACCOUNT, FAKE_TOKEN, session=session).generate("x", 720, 1280, references=refs)
-    assert list(session.calls[0]["files"]) == ["input_image_0", "input_image_1"]
+    assert input_images(session.calls[0]) == ["input_image_0", "input_image_1"]
 
 
 def test_out_of_range_size_is_refused_before_any_call():
@@ -181,3 +191,14 @@ def test_invalid_base64_is_permanent():
 def test_missing_credentials_are_refused_up_front():
     with pytest.raises(PermanentError, match="required"):
         FluxKleinClient("", "", session=FakeSession([]))
+
+
+def test_every_text_field_is_sent_as_multipart_not_form_urlencoded():
+    # requests sends multipart/form-data only when `files` is used. Text fields must therefore be
+    # (None, value) entries in `files`, even when there are no reference images.
+    session = FakeSession([ok_response()])
+    FluxKleinClient(ACCOUNT, FAKE_TOKEN, session=session).generate("x", 720, 1280, seed=5)
+    files = session.calls[0]["files"]
+    assert files, "an empty files mapping would send form-urlencoded data"
+    assert all(part[0] is None for name, part in files.items() if name in {"prompt", "width", "height", "seed"})
+    assert "data" not in session.calls[0]

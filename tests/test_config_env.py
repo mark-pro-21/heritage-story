@@ -67,3 +67,17 @@ def test_env_file_is_git_ignored():
     gitignore = (Path(__file__).resolve().parent.parent / ".gitignore").read_text(encoding="utf-8")
     assert ".env" in gitignore.splitlines()
     assert "!.env.example" in gitignore.splitlines()
+
+
+def test_config_check_prints_presence_but_never_the_secret(monkeypatch, capsys, tmp_path):
+    from pipeline import config
+
+    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "SECRET-TOKEN-SHOULD-NOT-PRINT")
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "ACCOUNT-ID-SHOULD-NOT-PRINT")
+    monkeypatch.setattr(config, "DEFAULT_ENV_FILE", tmp_path / "absent.env")
+    code = config.main()
+    out = capsys.readouterr().out
+    assert code == 0
+    assert "SECRET-TOKEN-SHOULD-NOT-PRINT" not in out
+    assert "ACCOUNT-ID-SHOULD-NOT-PRINT" not in out
+    assert "Cloudflare API token:  set" in out
