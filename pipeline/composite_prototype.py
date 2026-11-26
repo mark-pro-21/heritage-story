@@ -20,6 +20,8 @@ from dataclasses import dataclass
 import numpy as np
 from PIL import Image, ImageFilter
 
+from pipeline.land_mask import PlacementRejected, check_distant_placement
+
 TARGET_SIZE = (1280, 720)
 
 
@@ -141,14 +143,16 @@ def _paste(
     frame_size: tuple[int, int],
     feet_y: int | None = None,
     shadow_width: int | None = None,
+    colour_match: bool = True,
 ) -> Image.Image:
     """Colour-match, shadow and paste a character at an explicit position. Shared by all placements."""
     x0, x1 = max(0, left), min(frame_size[0], left + char_rgba.width)
     y0, y1 = max(0, top), min(frame_size[1], top + char_rgba.height)
     alpha = np.asarray(char_rgba.split()[3]).astype(np.float32) / 255.0
     rgb = np.asarray(char_rgba.convert("RGB"))
-    bg_patch = np.asarray(frame.convert("RGB"))[y0:y1, x0:x1]
-    rgb = match_colour(rgb, alpha, bg_patch)
+    if colour_match:
+        bg_patch = np.asarray(frame.convert("RGB"))[y0:y1, x0:x1]
+        rgb = match_colour(rgb, alpha, bg_patch)
 
     if feet_y is None:
         feet_y = top + char_rgba.height - 4
@@ -187,12 +191,22 @@ def cropped_to_figure(character_rgba: Image.Image) -> Image.Image:
     return character_rgba.convert("RGBA").crop(box) if box else character_rgba.convert("RGBA")
 
 
+# Images where the land mask was checked and found unreliable for distant placement (see SHOT8_PROTOTYPE.md
+# section 9). Distant figures are disabled there rather than inventing terrain.
+DISTANT_PLACEMENT_DISABLED = {"tigray_escarpment"}
+DISTANT_THRESHOLD = 0.08  # visible height at or below this counts as distant
+
+
 def composite_at_horizon(
     character_rgba: Image.Image,
     landscape_rgb: Image.Image,
     visible_height_fraction: float,
     horizon_fraction: float,
     frame_size: tuple[int, int] = TARGET_SIZE,
+    landscape_name: str | None = None,
+    require_land: bool = True,
+    lighting: str | None = None,
+    colour_match: bool = True,
 ) -> Image.Image:
     """Place the figure by the physical model: size sets distance, the horizon sets the depth plane.
 
@@ -213,8 +227,45 @@ def composite_at_horizon(
     left = int(round(fw * 0.5 - figure.width / 2))
     full_figure_h = visible_h / VISIBLE_FRACTION_OF_FIGURE
     feet_y = int(round(horizon_px + FEET_BELOW_HORIZON * full_figure_h))
+    if require_land:
+        if landscape_name in DISTANT_PLACEMENT_DISABLED and visible_height_fraction <= DISTANT_THRESHOLD:
+            raise PlacementRejected(
+                f"distant placement disabled for {landscape_name}: the land mask is unreliable on its hazy valley"
+            )
+        check_distant_placement(frame, int(round(fw * 0.5)), feet_y)
     shadow_width = int(round(figure.width * 1.1))
-    return _paste(frame, figure, left, top, frame_size, feet_y=feet_y, shadow_width=shadow_width)
+    if lighting:
+        figure = _apply_lighting(figure, frame, lighting)
+        colour_match = False  # the lighting adjustments replace the mean/spread match
+    return _paste(frame, figure, left, top, frame_size, feet_y=feet_y, shadow_width=shadow_width,
+                  colour_match=colour_match)
+
+
+def _apply_lighting(figure: Image.Image, frame: Image.Image, mode: str) -> Image.Image:
+    """Adjust the figure's pixels to the environment's estimated light. mode: directional, temperature, combined."""
+    from pipeline.lighting import (
+        contrast_adjust,
+        directional_adjust,
+        estimate_environment_light,
+        figure_contrast,
+        temperature_adjust,
+    )
+
+    if mode not in {"directional", "temperature", "combined"}:
+        raise ValueError(f"unknown lighting mode: {mode}")
+    env = estimate_environment_light(np.asarray(frame.convert("RGB")))
+    alpha_img = figure.split()[3]
+    alpha = np.asarray(alpha_img).astype(np.float32) / 255.0
+    rgb = np.asarray(figure.convert("RGB"))
+    if mode in ("directional", "combined"):
+        rgb = directional_adjust(rgb, alpha, env.direction)
+    if mode in ("temperature", "combined"):
+        rgb = temperature_adjust(rgb, alpha, env.temperature_ratio)
+    if mode == "combined":
+        rgb = contrast_adjust(rgb, alpha, env.contrast, figure_contrast(rgb, alpha))
+    out = Image.fromarray(rgb).convert("RGBA")
+    out.putalpha(alpha_img)
+    return out
 
 
 def before_after(original: Image.Image, result: Image.Image, label_left: str, label_right: str) -> Image.Image:

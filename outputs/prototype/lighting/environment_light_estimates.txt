@@ -1,0 +1,5 @@
+gheralta_02 primary 8%: direction=front (score +0.023), temp R/B=1.62, contrast=0.28
+gheralta_02 secondary 5%: direction=front (score +0.023), temp R/B=1.62, contrast=0.28
+gheralta_01 primary 8%: direction=left (score -0.111), temp R/B=1.59, contrast=0.30
+gheralta_01 secondary 5%: direction=left (score -0.111), temp R/B=1.59, contrast=0.30
+tigray_escarpment foreground 12% (distant disabled): direction=front (score +0.045), temp R/B=1.25, contrast=0.53

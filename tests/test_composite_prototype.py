@@ -100,7 +100,7 @@ def test_head_top_sits_just_above_the_horizon_whatever_the_size():
     from pipeline.composite_prototype import cropped_to_figure
     char = solid_rgba(400, 700)
     land = Image.new("RGB", (1920, 1080), (60, 90, 60))
-    for visible in (0.85, 0.42):
+    for visible in (0.12, 0.08):
         out = composite_at_horizon(char, land, visible, horizon_fraction=0.5)
         assert out.size == TARGET_SIZE
     # The head-top offset is a fixed fraction of the visible height, so distance (size) changes only the scale.
@@ -115,3 +115,57 @@ def test_smaller_visible_height_puts_the_figure_nearer_the_horizon():
     small = int(TARGET_SIZE[1] * 0.3)
     big = int(TARGET_SIZE[1] * 0.85)
     assert small < big
+
+
+def _two_tone_frame():
+    """Left half green (land), right half blue (water). Used to test invalid and valid placements."""
+    img = Image.new("RGB", (1280, 720), (60, 180, 60))
+    water = Image.new("RGB", (640, 720), (70, 110, 150))
+    img.paste(water, (640, 0))
+    return img
+
+
+def test_distant_figure_over_water_is_rejected():
+    from pipeline.composite_prototype import composite_at_horizon
+    from pipeline.land_mask import PlacementRejected
+    import pytest as _pytest
+    # horizon at 0.2 puts the feet low in the frame; the centre (x=640) is the land/water boundary,
+    # so use a figure centred on the water side by a custom landscape with water in the middle band.
+    img = Image.new("RGB", (1280, 720), (70, 110, 150))  # all water
+    with _pytest.raises(PlacementRejected):
+        composite_at_horizon(solid_rgba(400, 700), img, 0.05, 0.47, landscape_name="synthetic")
+
+
+def test_distant_figure_on_land_is_accepted():
+    from pipeline.composite_prototype import composite_at_horizon
+    img = Image.new("RGB", (1280, 720), (60, 180, 60))  # all land
+    out = composite_at_horizon(solid_rgba(400, 700), img, 0.05, 0.47, landscape_name="synthetic")
+    assert out.size == TARGET_SIZE
+
+
+def test_escarpment_distant_placement_is_disabled_by_policy():
+    from pipeline.composite_prototype import composite_at_horizon
+    from pipeline.land_mask import PlacementRejected
+    import pytest as _pytest
+    img = Image.new("RGB", (1280, 720), (60, 180, 60))  # land, but the policy still forbids distant figures
+    with _pytest.raises(PlacementRejected, match="disabled"):
+        composite_at_horizon(solid_rgba(400, 700), img, 0.05, 0.40, landscape_name="tigray_escarpment")
+
+
+def test_close_figure_is_not_blocked_by_the_escarpment_policy():
+    from pipeline.composite_prototype import composite_at_horizon
+    img = Image.new("RGB", (1280, 720), (60, 180, 60))
+    out = composite_at_horizon(solid_rgba(400, 700), img, 0.12, 0.40, landscape_name="tigray_escarpment")
+    assert out.size == TARGET_SIZE
+
+
+def test_land_mask_separates_green_fields_from_pale_water():
+    from pipeline.land_mask import land_mask, feet_on_land
+    import numpy as np
+    frame = _two_tone_frame()
+    mask = land_mask(frame)
+    assert mask[:, :600].mean() > 0.9  # green side is land
+    assert mask[:, 680:].mean() < 0.1  # blue side is not land
+    assert feet_on_land(mask, 300, 400) is True
+    assert feet_on_land(mask, 900, 400) is False
+    assert feet_on_land(mask, 5000, 400) is False  # outside the frame is never land

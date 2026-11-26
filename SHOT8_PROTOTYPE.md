@@ -144,3 +144,23 @@ Horizon estimates (fraction of frame height): Lake Hashenge 0.47, Gheralta Massi
 ### 8.5 Recommendation
 
 Use 5–8% visible height for distant figures on the Gheralta and escarpment backgrounds. Do not use the lake background for a distant figure until a land mask is added. Next: light-direction matching (C), then shadow matching (D), each judged against these same placements.
+
+## 9. Lake Hashenge land mask, and lighting Experiment C (initial trial)
+
+### 9.1 Land mask policy (local heuristic)
+`pipeline/land_mask.py` classifies pixels as land by colour: saturated green, brown or red. Water, sky and haze are pale or low-saturation. A distant placement is accepted only if its feet land on visible land.
+
+Checked on each landscape (overlays in `outputs/prototype/scale_depth/land_mask_check_*.png`):
+- **Lake Hashenge:** shoreline matches the mask. At the estimated horizon, the 8% and 5% feet fall on water, so distant placement is rejected. The 12% placement is accepted.
+- **Gheralta Massif 02 and 01:** the plain is classified as land. Both 8% and 5% are accepted.
+- **Tigray Escarpment:** the mask is unreliable on the hazy valley floor (false negatives). Distant placement is disabled for this image, and 12% is allowed on the rock ledge.
+
+### 9.2 Lighting Experiment C, initial trial (insufficient)
+`pipeline/lighting.py` estimates the light from the terrain: left-to-right balance (direction), red-to-blue ratio (temperature), and luminance spread (contrast). The adjustments are pixel-level, not flat colour fills.
+
+Result: the directional and temperature variants are almost indistinguishable from the baseline. Across variants, figure luminance moves by about ±1 and the red-to-blue ratio by about ±0.02. The Tigray Escarpment figure is still warmer than its cool environment. Gheralta estimates show the terrain R/B (about 1.6) already close to the figure (about 1.57), so there is little to correct there.
+
+Outputs: `outputs/prototype/lighting/lighting_comparison_sheet.png`, `lighting_crops_sheet.png`, `lighting_measurements.txt`, `environment_light_estimates.txt`.
+
+### 9.3 Status
+Stronger lighting trial: approved, not yet run. It will have its own experiment record. Ground shadows are deferred, because the cut-out is waist-up and cannot show ground contact. The story's location is Ofla and Lake Hashenge, so landscape selection for the trial must be checked against that location.

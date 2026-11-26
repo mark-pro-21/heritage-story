@@ -1,0 +1,21 @@
+landscape | size | variant | crop mean luminance | crop R/B ratio
+gheralta_02 | 8% | baseline | 100.3 | 1.57
+gheralta_02 | 8% | directional | 99.7 | 1.56
+gheralta_02 | 8% | temperature | 99.8 | 1.57
+gheralta_02 | 8% | combined | 99.7 | 1.57
+gheralta_02 | 5% | baseline | 101.6 | 1.55
+gheralta_02 | 5% | directional | 101.4 | 1.55
+gheralta_02 | 5% | temperature | 101.4 | 1.55
+gheralta_02 | 5% | combined | 101.4 | 1.56
+gheralta_01 | 8% | baseline | 84.5 | 1.60
+gheralta_01 | 8% | directional | 85.1 | 1.58
+gheralta_01 | 8% | temperature | 85.1 | 1.59
+gheralta_01 | 8% | combined | 85.0 | 1.59
+gheralta_01 | 5% | baseline | 82.0 | 1.60
+gheralta_01 | 5% | directional | 82.1 | 1.59
+gheralta_01 | 5% | temperature | 82.1 | 1.59
+gheralta_01 | 5% | combined | 82.1 | 1.59
+tigray_escarpment | 12% | baseline | 82.6 | 1.05
+tigray_escarpment | 12% | directional | 83.6 | 1.06
+tigray_escarpment | 12% | temperature | 83.7 | 1.06
+tigray_escarpment | 12% | combined | 83.4 | 1.06
