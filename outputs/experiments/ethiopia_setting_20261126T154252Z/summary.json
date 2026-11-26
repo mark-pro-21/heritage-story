@@ -1,0 +1,7 @@
+[
+  {
+    "step": "ethiopia_portrait",
+    "status": "failure",
+    "error": "PermanentError: HTTP 400: {\"errors\":[{\"message\":\"AiError: AiError: Your output has been flagged. Please choose another prompt / input image combination (c0144b9d-b23c-408d-b892-e89989fbb194)\",\"code\":3030}],\"success\":false,\"result\":{},\"messages\":[]}"
+  }
+]

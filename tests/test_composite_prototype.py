@@ -1,0 +1,75 @@
+"""Local compositing prototype: placement, colour matching, output size. Uses generated images only."""
+
+import numpy as np
+from PIL import Image
+
+from pipeline.composite_prototype import (
+    DEFAULT_PLACEMENT,
+    TARGET_SIZE,
+    before_after,
+    composite,
+    match_colour,
+    placement_box,
+    scale_character,
+    upscale_landscape,
+)
+
+
+def solid_rgba(w, h, colour=(200, 120, 60)):
+    img = Image.new("RGBA", (w, h), colour + (0,))
+    # opaque central block = "character"
+    block = Image.new("RGBA", (w // 2, h - 10), colour + (255,))
+    img.paste(block, (w // 4, 10), block)
+    return img
+
+
+def test_landscape_is_upscaled_to_the_16_9_target():
+    src = Image.new("RGB", (712, 469), (90, 120, 80))
+    out = upscale_landscape(src)
+    assert out.size == TARGET_SIZE == (1280, 720)
+    assert out.mode == "RGB"
+
+
+def test_character_scales_to_requested_height_and_keeps_aspect():
+    char = solid_rgba(400, 800)
+    scaled = scale_character(char, TARGET_SIZE, DEFAULT_PLACEMENT)
+    assert scaled.height == int(720 * DEFAULT_PLACEMENT.height_fraction)
+    assert abs(scaled.width / scaled.height - 400 / 800) < 0.01
+
+
+def test_placement_puts_feet_near_the_bottom_and_centres_horizontally():
+    left, top = placement_box((300, 600), TARGET_SIZE, DEFAULT_PLACEMENT)
+    assert top + 600 == int(720 * DEFAULT_PLACEMENT.bottom_fraction)
+    assert abs((left + 150) - 1280 * DEFAULT_PLACEMENT.center_x_fraction) <= 1
+
+
+def test_colour_match_moves_the_character_towards_the_background():
+    char = np.full((50, 50, 3), 200, dtype=np.uint8)  # warm, bright character
+    alpha = np.ones((50, 50), dtype=np.float32)
+    bg = np.full((20, 20, 3), 60, dtype=np.uint8)  # dark, cool background patch
+    matched = match_colour(char, alpha, bg)
+    assert matched.mean() < char.mean()  # moved towards the darker background
+    assert matched.mean() > bg.mean()  # blended, not fully replaced (60% strength)
+
+
+def test_colour_match_leaves_character_alone_without_opaque_pixels():
+    char = np.full((10, 10, 3), 150, dtype=np.uint8)
+    alpha = np.zeros((10, 10), dtype=np.float32)
+    assert (match_colour(char, alpha, np.full((5, 5, 3), 40, dtype=np.uint8)) == char).all()
+
+
+def test_composite_is_16_9_rgb_and_contains_the_character():
+    landscape = Image.new("RGB", (712, 469), (90, 120, 80))
+    result = composite(solid_rgba(400, 800), landscape)
+    assert result.size == TARGET_SIZE
+    assert result.mode == "RGB"
+    centre = np.asarray(result)[int(720 * 0.5), 640]
+    assert not (centre == np.array([90, 120, 80])).all()  # the character is visible over the landscape
+
+
+def test_before_after_puts_both_images_side_by_side():
+    a = Image.new("RGB", (1280, 720), (10, 10, 10))
+    b = Image.new("RGB", (1280, 720), (240, 240, 240))
+    sheet = before_after(a, b, "original", "composite")
+    assert sheet.height == 390
+    assert sheet.width > 2 * 640

@@ -32,3 +32,9 @@ Each generated output is logged in `runs.jsonl` with its provider, model, seed, 
 ## Privacy
 
 Private family information must not be sent to third-party providers without informed permission. The project currently contains only the public historical story.
+
+## Pre-production sources (added 2026-11-26)
+
+- **Landscape:** Lake Hashenge, Ofla, Tigray. Wikimedia Commons file `Lake_Hashenge.jpg`, uploaded by Melakuweb, 29 October 2018, "Own work", licence **CC BY-SA 3.0** (https://creativecommons.org/licenses/by-sa/3.0). Any use must credit Melakuweb, link to the licence, state the image was modified, and share the derivative under CC BY-SA 3.0 or a compatible licence. Source record: `outputs/prototype/sources/LANDSCAPE_SOURCE.md`.
+- **Character in the prototype composite:** AI-generated (Cloudflare FLUX.2 klein 4B). It depicts no real person. Any published composite must be labelled as AI-generated.
+- **Costume references:** none verified yet. AI-generated armour is not used as evidence. See `COSTUME_REFERENCES.md`.

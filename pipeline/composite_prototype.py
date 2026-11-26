@@ -1,0 +1,162 @@
+"""Local compositing prototype: place an extracted character onto an existing landscape.
+
+No API calls. Inputs are existing files only:
+- a character cut-out (RGBA, alpha = person) extracted from a shot 8 image;
+- a landscape photograph (RGB) with its licence recorded in outputs/prototype/sources/LANDSCAPE_SOURCE.md.
+
+Steps:
+1. Upscale the landscape to the 16:9 target (1280x720). The source is 712x469, so this is an upscale.
+2. Scale the character to a fraction of the frame height and place it near the bottom centre.
+3. Match colour: shift the character's per-channel mean and spread towards the landscape at the placement
+   point (a simple Reinhard-style transfer). This is a rough match, not a full grade.
+4. Add a soft ground shadow under the character's feet.
+5. Composite with the alpha mask, keeping a 1 px feathered edge.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import numpy as np
+from PIL import Image, ImageFilter
+
+TARGET_SIZE = (1280, 720)
+
+
+@dataclass(frozen=True)
+class Placement:
+    height_fraction: float  # character height as a fraction of the frame height
+    center_x_fraction: float  # horizontal centre of the character, 0..1
+    bottom_fraction: float  # the character's feet sit at this fraction of the frame height, 0..1
+
+
+DEFAULT_PLACEMENT = Placement(height_fraction=0.92, center_x_fraction=0.5, bottom_fraction=0.97)
+
+
+def upscale_landscape(landscape: Image.Image, size: tuple[int, int] = TARGET_SIZE) -> Image.Image:
+    return landscape.convert("RGB").resize(size, Image.LANCZOS)
+
+
+def scale_character(character: Image.Image, frame_size: tuple[int, int], placement: Placement) -> Image.Image:
+    """Scale the RGBA cut-out to the requested height, keeping its aspect ratio."""
+    _, frame_h = frame_size
+    target_h = max(1, int(frame_h * placement.height_fraction))
+    ratio = target_h / character.height
+    target_w = max(1, int(character.width * ratio))
+    return character.resize((target_w, target_h), Image.LANCZOS)
+
+
+def placement_box(char_size: tuple[int, int], frame_size: tuple[int, int], placement: Placement) -> tuple[int, int]:
+    """Top-left corner that puts the character's feet at bottom_fraction and centres it horizontally."""
+    frame_w, frame_h = frame_size
+    char_w, char_h = char_size
+    left = int(frame_w * placement.center_x_fraction - char_w / 2)
+    bottom = int(frame_h * placement.bottom_fraction)
+    top = bottom - char_h
+    return left, top
+
+
+def match_colour(character_rgb: np.ndarray, alpha: np.ndarray, background_patch: np.ndarray) -> np.ndarray:
+    """Shift the character's per-channel mean and standard deviation towards the background patch.
+
+    Only pixels with alpha > 0.5 are used for the character's statistics. The shift is blended
+    to 60% strength so the character keeps its own contrast.
+    """
+    mask = alpha > 0.5
+    if not mask.any() or background_patch.size == 0:
+        return character_rgb
+    out = character_rgb.astype(np.float32).copy()
+    bg = background_patch.reshape(-1, 3).astype(np.float32)
+    bg_mean, bg_std = bg.mean(axis=0), bg.std(axis=0) + 1e-6
+    for c in range(3):
+        channel = out[..., c][mask]
+        ch_mean, ch_std = channel.mean(), channel.std() + 1e-6
+        matched = (out[..., c] - ch_mean) * (bg_std[c] / ch_std) + bg_mean[c]
+        out[..., c] = out[..., c] * 0.4 + matched * 0.6
+    return np.clip(out, 0, 255).astype(np.uint8)
+
+
+def ground_shadow(frame_size: tuple[int, int], feet_x: int, feet_y: int, width: int) -> Image.Image:
+    """Soft dark ellipse under the feet, as an alpha layer."""
+    frame_w, frame_h = frame_size
+    layer = Image.new("L", (frame_w, frame_h), 0)
+    from PIL import ImageDraw
+
+    draw = ImageDraw.Draw(layer)
+    rx = int(width * 0.45)
+    ry = max(6, int(width * 0.08))
+    draw.ellipse([feet_x - rx, feet_y - ry, feet_x + rx, feet_y + ry], fill=200)
+    return layer.filter(ImageFilter.GaussianBlur(radius=max(3, ry // 2)))
+
+
+def clean_alpha(alpha: Image.Image, erode_px: int = 3) -> Image.Image:
+    """Erode the mask slightly to remove background fringe, then keep only solid-enough pixels."""
+    from PIL import ImageFilter as _F
+
+    eroded = alpha.filter(_F.MinFilter(erode_px))
+    return eroded.point(lambda v: 255 if v >= 128 else 0)
+
+
+def fade_bottom(alpha: Image.Image, fade_px: int = 60) -> Image.Image:
+    """Fade the alpha to zero over the bottom rows, so a waist-up cut-out has no hard bottom edge."""
+    import numpy as _np
+
+    arr = _np.asarray(alpha).astype(_np.float32)
+    h = arr.shape[0]
+    ramp = _np.ones(h, dtype=_np.float32)
+    start = max(0, h - fade_px)
+    ramp[start:] = _np.linspace(1.0, 0.0, h - start)
+    return Image.fromarray((arr * ramp[:, None]).astype(_np.uint8), mode="L")
+
+
+def composite(
+    character_rgba: Image.Image,
+    landscape_rgb: Image.Image,
+    placement: Placement = DEFAULT_PLACEMENT,
+    frame_size: tuple[int, int] = TARGET_SIZE,
+) -> Image.Image:
+    frame = upscale_landscape(landscape_rgb, frame_size).convert("RGBA")
+    char = scale_character(character_rgba.convert("RGBA"), frame_size, placement)
+    cleaned = fade_bottom(clean_alpha(char.split()[3]))
+    char.putalpha(cleaned)
+    left, top = placement_box(char.size, frame_size, placement)
+
+    rgb = np.asarray(char.convert("RGB"))
+    alpha = np.asarray(char.split()[3]).astype(np.float32) / 255.0
+
+    # Background patch: the landscape behind the character's torso, clipped to the frame.
+    x0, x1 = max(0, left), min(frame_size[0], left + char.width)
+    y0, y1 = max(0, top), min(frame_size[1], top + char.height)
+    bg_patch = np.asarray(frame.convert("RGB"))[y0:y1, x0:x1]
+    rgb = match_colour(rgb, alpha, bg_patch)
+
+    # Shadow first, then the character on top.
+    feet_x = left + char.width // 2
+    feet_y = top + char.height - 4
+    shadow = ground_shadow(frame_size, feet_x, feet_y, char.width)
+    shadow_alpha = Image.new("RGBA", frame_size, (0, 0, 0, 0))
+    shadow_alpha.putalpha(shadow)
+    frame = Image.alpha_composite(frame, shadow_alpha)
+
+    char_layer = Image.fromarray(rgb).convert("RGBA")
+    feathered = char.split()[3].filter(ImageFilter.GaussianBlur(radius=0.8))
+    char_layer.putalpha(feathered)
+    layer = Image.new("RGBA", frame_size, (0, 0, 0, 0))
+    layer.paste(char_layer, (left, top), char_layer)
+    return Image.alpha_composite(frame, layer).convert("RGB")
+
+
+def before_after(original: Image.Image, result: Image.Image, label_left: str, label_right: str) -> Image.Image:
+    """Side-by-side comparison, scaled to a common height, with simple labels."""
+    from PIL import ImageDraw
+
+    h = 360
+    left = original.convert("RGB").resize((int(original.width * h / original.height), h), Image.LANCZOS)
+    right = result.convert("RGB").resize((int(result.width * h / result.height), h), Image.LANCZOS)
+    canvas = Image.new("RGB", (left.width + right.width + 20, h + 30), (20, 20, 20))
+    canvas.paste(left, (0, 30))
+    canvas.paste(right, (left.width + 20, 30))
+    draw = ImageDraw.Draw(canvas)
+    draw.text((8, 8), label_left, fill=(230, 230, 230))
+    draw.text((left.width + 28, 8), label_right, fill=(230, 230, 230))
+    return canvas

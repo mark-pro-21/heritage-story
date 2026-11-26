@@ -27,3 +27,28 @@ Evidence: (log line or runs.jsonl entry)
 Attempted fixes:
 Resolution or workaround:
 ```
+
+## FAIL-02: content-safety rejection on the Ethiopian-setting prompt (2026-11-26)
+
+- **Stage / call:** keyframe experiment, `ethiopia_portrait` (720×1280), reference-guided. One of two approved calls was used. The `ethiopia_landscape` call was not sent.
+- **Symptom:** HTTP 400, Cloudflare code 3030, "Your output has been flagged. Please choose another prompt / input image combination."
+- **Handling:** the run stopped at the first failure, as designed. The failure is a permanent error, so it was not retried. It is recorded in `runs.jsonl` and in `outputs/experiments/ethiopia_setting_20261126T154125Z/summary.json`.
+- **Likely cause (not confirmed):** the prompt added terms not in the shot 8 prompt that passed: "gunsmoke", "matchlock muskets", "Adal soldiers" with "hide shields" and "spears". Cloudflare doesn't say which element triggered the filter.
+- **Status:** open. Retrying needs a new approval, because the approved limit was two calls and one was used. A revised prompt would also need approval.
+
+## FAIL-03: content-safety rejection on the revised Ethiopian-setting prompt (2026-11-26)
+
+- **Stage / call:** keyframe experiment `ethiopia_setting_20261126T154252Z`, call 1 `ethiopia_portrait` (720×1280), reference-guided, seed 1008. Approved two-call run; the rule was to stop on the first rejection. The landscape call was not sent. No automatic retry was made.
+- **Symptom:** HTTP 400, Cloudflare code 3030, "Your output has been flagged. Please choose another prompt / input image combination."
+- **Prompt change in this attempt:** removed gunsmoke, matchlock muskets, and weapon detail (as approved). Kept the Ethiopian terrain, Adal and Ethiopian highland soldiers' clothing, the Portuguese armour direction, and the same character reference.
+- **What this rules out:** the removed weapon and smoke terms alone are not enough to pass the filter. The first Ethiopia attempt (FAIL-02) and this one were both rejected, while shot 8 (historical armour, reference-guided) passed.
+- **Likely causes (not confirmed):** the combination of a reference-guided image with a scene of several Ethiopian and Adal soldiers, the named Adal forces, or the terrain-and-soldiers wording. Cloudflare does not say which element triggers the filter.
+- **Evidence:** `outputs/experiments/ethiopia_setting_20261126T154252Z/summary.json` and the matching failure line in `runs.jsonl`.
+- **Status:** open. No further calls are authorised. A diagnostic step needs a separate decision.
+
+## FAIL-04: slow model download during the compositing prototype (2026-11-26)
+
+- **Stage:** local background removal for the shot 8 compositing prototype (no API calls).
+- **Symptom:** the default `u2net` model (176 MB) downloaded at roughly 20–30 kB/s, with an estimated one hour remaining.
+- **Handling:** the download was stopped. The smaller `u2netp` model (4.6 MB) was used instead. It is less precise, and this is recorded in `SHOT8_PROTOTYPE.md`.
+- **Status:** resolved for the prototype. The larger model is needed for a production-quality mask.
