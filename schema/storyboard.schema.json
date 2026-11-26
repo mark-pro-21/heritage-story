@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heritage-short.local/schema/storyboard.schema.json",
+  "title": "Heritage Short storyboard",
+  "description": "Central contract for the pipeline. Structural rules live here; cross-field rules (duration sums, references) live in pipeline/validate.py.",
+  "type": "object",
+  "required": ["project", "style", "music", "scenes", "shots", "end_card"],
+  "additionalProperties": false,
+  "properties": {
+    "project": {
+      "type": "object",
+      "required": ["title", "language", "subtitle_language", "duration_seconds", "aspect_ratios", "visual_style"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "language": { "const": "am", "description": "Narration language (Amharic)." },
+        "subtitle_language": { "const": "en" },
+        "duration_seconds": { "type": "number", "minimum": 60, "maximum": 90 },
+        "aspect_ratios": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 2,
+          "items": { "enum": ["9:16", "16:9"] }
+        },
+        "visual_style": { "type": "string", "minLength": 1 }
+      }
+    },
+    "style": {
+      "type": "object",
+      "required": ["description", "character_references"],
+      "additionalProperties": false,
+      "properties": {
+        "description": { "type": "string", "minLength": 20 },
+        "character_references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "prompt_en", "basis", "note", "reference_image", "status"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "prompt_en": { "type": "string", "minLength": 20 },
+              "basis": {
+                "enum": ["historical_source", "artistic_interpretation"],
+                "description": "Whether the visual detail comes from a historical source or is an artistic choice."
+              },
+              "note": { "type": "string", "minLength": 1, "description": "Evidence or the reason the detail is an interpretation." },
+              "reference_image": { "type": ["string", "null"], "description": "Path under references/. Null until an image is approved and its licence is recorded." },
+              "status": { "enum": ["draft", "approved"] }
+            }
+          }
+        }
+      }
+    },
+    "music": {
+      "type": "object",
+      "required": ["type", "mood", "duration_seconds"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "instrumental" },
+        "mood": { "type": "string", "minLength": 1 },
+        "duration_seconds": { "type": "number", "minimum": 60, "maximum": 90 }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "narration_am", "subtitle_en", "visual_am", "fact_checks"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^scene_[0-9]{2}$" },
+          "title": { "type": "string", "minLength": 1 },
+          "narration_am": { "type": "string", "minLength": 1, "description": "Original Amharic voice-over. Never auto-edited." },
+          "subtitle_en": { "type": "string", "minLength": 1 },
+          "visual_am": { "type": "string", "minLength": 1, "description": "Original Amharic visual description." },
+          "fact_checks": {
+            "type": "array",
+            "description": "Every factual claim in the narration or subtitle, with its verification status and evidence.",
+            "items": {
+              "type": "object",
+              "required": ["claim_en", "status", "evidence"],
+              "additionalProperties": false,
+              "properties": {
+                "claim_en": { "type": "string", "minLength": 1 },
+                "status": { "enum": ["verified", "partially_supported", "unverified", "disputed"] },
+                "evidence": { "type": "string", "minLength": 1, "description": "Sources checked and what they say. Use 'none found' if nothing was found." }
+              }
+            }
+          }
+        }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": ["id", "scene_id", "duration_seconds", "purpose", "image_prompt_en", "motion_prompt_en", "seed", "review"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^shot_[0-9]{2}$" },
+          "scene_id": { "type": "string", "pattern": "^scene_[0-9]{2}$" },
+          "duration_seconds": { "type": "number", "exclusiveMinimum": 1, "maximum": 15 },
+          "purpose": { "type": "string", "minLength": 1 },
+          "image_prompt_en": { "type": "string", "minLength": 40 },
+          "motion_prompt_en": { "type": "string", "minLength": 20 },
+          "character_refs": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Names from style.character_references used by this shot."
+          },
+          "seed": { "type": "integer", "minimum": 0, "maximum": 2147483647 },
+          "review": {
+            "type": "object",
+            "required": ["status"],
+            "additionalProperties": false,
+            "properties": {
+              "status": { "enum": ["draft", "approved"] },
+              "note": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "end_card": {
+      "type": "object",
+      "required": ["duration_seconds", "text_am", "text_en", "disclosure_en"],
+      "additionalProperties": false,
+      "properties": {
+        "duration_seconds": { "type": "number", "minimum": 3, "maximum": 4 },
+        "text_am": { "type": "string", "minLength": 1 },
+        "text_en": { "type": "string", "minLength": 1 },
+        "disclosure_en": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

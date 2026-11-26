@@ -1,0 +1,30 @@
+# Secrets: never commit real keys
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Generated media and logs (regenerable; the final MP4s are attached to the release, not Git)
+outputs/**
+!outputs/**/.gitkeep
+logs/**
+!logs/.gitkeep
+
+# Private reference material: photos of real people stay out of Git until consent is recorded
+references/**
+!references/README.md
+
+# Editor and OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
