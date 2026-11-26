@@ -10,7 +10,11 @@ Each stage is an independent script in `pipeline/`. Each reads `storyboard.json`
 | Retry | `pipeline/retry.py` | Working, tested (backoff, transient vs permanent, quota) |
 | Cache | `pipeline/cache.py` | Working, tested (input hash, sidecar `.meta.json`) |
 | Run log | `pipeline/logging_config.py` | Working, tested (`runs.jsonl`, credential redaction) |
-| Config | `pipeline/config.py` | Working, tested (env vars, retry and timeout settings) |
+| Config | `pipeline/config.py` | Working, tested (`.env` plus environment variables, retry and timeout settings, daily neuron limit) |
+| Cost estimate | `pipeline/costs.py` | Working, tested. Estimates from published per-tile rates; tiling rule is assumed |
+| Daily budget | `pipeline/budget.py` | Working, tested. Refuses any call that would exceed `DAILY_NEURON_LIMIT` (UTC day, from `runs.jsonl`) |
+| Keyframe provider | `pipeline/providers/image_provider.py` | Implemented, tested with mocked HTTP. Not yet run live |
+| Keyframe experiment | `pipeline/experiment_keyframe.py` | Implemented, tested with a fake client. Capped at 4 sent calls per run (retries count). Not yet run live |
 | Script | `pipeline/script.py` | Placeholder |
 | Keyframes | `pipeline/keyframes.py` | Placeholder |
 | Moving shots | `pipeline/shots.py` | Placeholder |

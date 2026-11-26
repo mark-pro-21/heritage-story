@@ -1,6 +1,16 @@
 # Experiments
 
-No experiments have been run yet. Entries will use this format, and every entry must describe a real run:
+## EXP-01: FLUX.2 klein 4B provider check (PENDING LIVE RUN)
+
+- **Status:** code and tests are complete (87 passing, with mocked HTTP). **No live call has been made.** Credentials were not available when this was written.
+- **Hypothesis:** the Cloudflare FLUX.2 klein 4B endpoint accepts a text-only request at 720×1280 and 1280×720, and a reference-guided request with `input_image_0`, and returns images of the requested size.
+- **Change:** none. It is a provider check, not a tuning run. The run is capped at 4 sent calls, retries included, and each call is checked against the daily neuron limit first.
+- **Expected result:** the portrait and landscape outputs match the requested dimensions, and the reference request is accepted.
+- **Actual result:** not yet run.
+- **Evidence:** will be `outputs/experiments/keyframe_<UTC>/` (PNG, metadata JSON, `summary.json`) and the matching lines in `runs.jsonl`.
+- **Conclusion:** pending. Character consistency is **not** assumed. It must be judged from the images, with the reference shown next to each output.
+
+Entries below use this format. Each entry must describe a real run:
 
 ```
 ## EXP-NN: title

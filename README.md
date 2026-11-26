@@ -2,7 +2,7 @@
 
 A reproducible AI pipeline that turns `storyboard.json` into a 90-second Amharic-narrated historical short, with English subtitles, exported in 9:16 and 16:9.
 
-**Status: milestone 2–3 (foundation and engineering core).** Working and tested: the storyboard contract (JSON Schema plus cross-field validation), retry with backoff, input-hash caching, and the `runs.jsonl` logger with secret redaction. The production stages (keyframes, shots, music, narration, assembly) are still placeholders, and no paid provider has been connected. The one-command film run does not exist yet, so this README does not claim it does. Historical checks are in [HISTORY_CHECKS.md](HISTORY_CHECKS.md).
+**Status: milestone 2–3 (foundation and engineering core).** Working and tested: the storyboard contract (JSON Schema plus cross-field validation), retry with backoff, input-hash caching, and the `runs.jsonl` logger with secret redaction. The keyframe provider (FLUX.2 klein 4B on Cloudflare Workers AI) and its controlled experiment are implemented and tested with mocked HTTP. **No live call has been made yet**, because credentials have not been added. The other production stages (shots, music, narration, assembly) are still placeholders. The one-command film run does not exist yet, so this README does not claim it does. Historical checks are in [HISTORY_CHECKS.md](HISTORY_CHECKS.md).
 
 ## Prerequisites
 
@@ -25,6 +25,40 @@ copy .env.example .env
 ```
 
 Fill in `.env` with your own keys. `.env` is git-ignored. Never commit it.
+
+### Adding the Cloudflare credentials (local only)
+
+You never need to paste a token into chat. Add it on your own machine:
+
+1. Find your **account ID** in the Cloudflare dashboard (the Workers AI page or the account home page).
+2. Create an **API token** at <https://dash.cloudflare.com/profile/api-tokens> with the Workers AI permission only. Copy it once, when it is shown.
+3. In the project folder, copy the template and edit it in a text editor:
+   ```powershell
+   copy .env.example .env
+   notepad .env
+   ```
+4. Set the two lines:
+   ```
+   CLOUDFLARE_ACCOUNT_ID=your-account-id
+   CLOUDFLARE_API_TOKEN=your-token
+   ```
+5. Save the file. `.env` is listed in `.gitignore`. Check with `git check-ignore -v .env`, which should print a match.
+
+Real environment variables override `.env`, so you can also set them per session with `$env:CLOUDFLARE_API_TOKEN = "..."` in PowerShell. The token is never printed, logged, or written to `runs.jsonl`.
+
+### Cost control
+
+`DAILY_NEURON_LIMIT` (default `10000`, the free daily allocation) caps estimated usage per UTC day. Every call is checked against it before it is sent. Lower the value to be stricter.
+
+### Keyframe experiment (FLUX.2 klein 4B)
+
+Makes four calls: a 384×384 character reference, a text-only 720×1280 portrait, a reference-guided portrait, and a reference-guided 1280×720 landscape. Artifacts go to `outputs/experiments/keyframe_<UTC time>/`.
+
+```powershell
+python -m pipeline.experiment_keyframe
+```
+
+Without credentials it prints what to add and sends nothing.
 
 ## Validate the storyboard
 
