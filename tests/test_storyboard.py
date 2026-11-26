@@ -107,10 +107,21 @@ def test_every_scene_has_fact_checks(storyboard):
 
 
 def test_unverified_claims_are_not_marked_verified(storyboard):
-    # The Ottoman artillery claim is disputed, and the faith claim is unverified. Neither may be 'verified'.
+    # The faith question stays unresolved and must not be marked verified.
     checks = {c["claim_en"]: c["status"] for s in storyboard["scenes"] for c in s["fact_checks"]}
-    assert checks["Ottoman artillery"] == "disputed"
-    assert checks["He refused to renounce his faith"] == "unverified"
+    faith = [v for k, v in checks.items() if k.startswith("He refused to renounce his faith")]
+    assert faith == ["unverified"]
+
+
+def test_approved_scene_4_and_5_wording_is_applied(storyboard):
+    # Approved by the user on 2026-11-26. Changing these needs a new approval.
+    scenes = {s["id"]: s for s in storyboard["scenes"]}
+    assert scenes["scene_04"]["narration_am"] == "ነሐሴ 1542 በኦፍላ ምድር ከባድ ጦርነት ተከፈተ። በቁጥር ብልጫና በኦቶማን ጠመንጃ ያዦች የዳ ጋማ ጦር ተሸነፈ።"
+    assert scenes["scene_04"]["subtitle_en"] == "In August 1542, a fierce battle erupted at Ofla. Outnumbered and facing Ottoman musketeers, Da Gama's forces were defeated."
+    assert scenes["scene_05"]["narration_am"] == "ተማርኮ በግራኝ አህመድ ፊት ቀረበ፤ በዚያም ተገደለ።"
+    assert scenes["scene_05"]["subtitle_en"] == "Captured and brought before Gragn, he was put to death."
+    assert "artillery" not in scenes["scene_04"]["subtitle_en"].lower()
+    assert "renounce" not in scenes["scene_05"]["subtitle_en"].lower()
 
 
 def test_estevao_is_a_character_reference_and_distinct_from_cristovao(storyboard):

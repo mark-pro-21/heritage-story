@@ -78,7 +78,7 @@
     {
       "id": "scene_03",
       "fact_checks": [
-        { "claim_en": "Heavy rains halted their march", "status": "partially_supported", "evidence": "Secondary sources: the onset of the rains stopped da Gama's pursuit, and he made winter camp at Wofla near Lake Ashenge. 'Halted the march' is a framing, not a documented event. No primary source checked." },
+        { "claim_en": "Heavy rains halted their march", "status": "partially_supported", "evidence": "Castanhoso (Whiteway 1902, p. 9): local leaders told the Portuguese that winter had begun, 'which in those parts is very violent and causes the rivers to swell', and advised staying in a city under their rule until the end of October. That is an earlier episode, not a halt at Lake Ashenge. Secondary sources also say the rains stopped the pursuit before the Wofla winter camp. 'Halted the march' is a framing, not a documented event." },
         { "claim_en": "Gragn surrounded them with Ottoman musketeers", "status": "partially_supported", "evidence": "Wikipedia (Cristóvão da Gama): about 900 Ottoman Turkish musketeers among about 2,900 musketeers in total. The 'surrounded' claim is not confirmed." }
       ],
       "title": "የሃሸንጌ ሐይቅ ሰፈራ (Camp at Lake Hashenge)",
@@ -91,25 +91,25 @@
       "fact_checks": [
         { "claim_en": "In August 1542, a fierce battle erupted at Ofla", "status": "verified", "evidence": "Battle of Wofla (Ofla), 28 August 1542, near Lake Ashenge: Wikipedia. One source gives 29 August for the death; the battle date is consistent." },
         { "claim_en": "Overwhelmed by superior numbers", "status": "partially_supported", "evidence": "Portuguese about 400 musketeers vs Gragn's about 2,900 musketeers (Wikipedia). Counts vary by source." },
-        { "claim_en": "Ottoman artillery", "status": "disputed", "evidence": "Sources describe Ottoman-supported musketeers (matchlock gunners), not artillery. Proposed wording: Ottoman musketeers. Awaiting approval." },
+        { "claim_en": "Ottoman musketeers (replaces the earlier 'Ottoman artillery' wording; approved 2026-11-26)", "status": "partially_supported", "evidence": "Sources describe Ottoman-supported musketeers, not artillery (Wikipedia: Cristóvão da Gama; Battle of Wofla). Matchlock vs artillery is not stated in every source." },
         { "claim_en": "Da Gama's forces were defeated", "status": "verified", "evidence": "The Adal-Ottoman side won at Wofla; the Portuguese force was largely destroyed (Wikipedia; secondary sources)." },
         { "claim_en": "He was wounded", "status": "unverified", "evidence": "Not found in the sources checked. The reference to a wounded arm is an artistic choice in the visuals and must not be presented as historical fact." }
       ],
       "title": "የኦፍላ ጦርነት (Battle of Ofla)",
-      "narration_am": "ነሐሴ 1542 በኦፍላ ምድር ከባድ ጦርነት ተከፈተ። በቁጥር ብልጫና በቱርኮች መድፍ የዳ ጋማ ጦር ተበተነ፤ ራሱም ክፉኛ ቆሰለ።",
-      "subtitle_en": "In August 1542, a fierce battle erupted at Ofla. Overwhelmed by superior numbers and Ottoman artillery, Da Gama's forces were defeated, and he was wounded.",
+      "narration_am": "ነሐሴ 1542 በኦፍላ ምድር ከባድ ጦርነት ተከፈተ። በቁጥር ብልጫና በኦቶማን ጠመንጃ ያዦች የዳ ጋማ ጦር ተሸነፈ።",
+      "subtitle_en": "In August 1542, a fierce battle erupted at Ofla. Outnumbered and facing Ottoman musketeers, Da Gama's forces were defeated.",
       "visual_am": "በኦፍላ ሜዳ ላይ ከባድ ጦርነት ይካሄዳል። የመድፍ ጭስና የጥይት እሩምታ ሰማዩን ይሞላሉ። የፖርቹጋል ወታደሮች በቁጥር በሚበልጠው ሰራዊት ሲጠቁ ይታያሉ። ክርስቶፈር ዳ ጋማ ወታደሮቹን እየመራ ሳለ በእጁ ላይ ይቆስላል።"
     },
     {
       "id": "scene_05",
       "fact_checks": [
         { "claim_en": "He was captured", "status": "verified", "evidence": "Sources agree he was captured after the battle (Wikipedia; secondary sources). Reported with 14 comrades while fleeing." },
-        { "claim_en": "He refused to renounce his faith", "status": "unverified", "evidence": "One secondary source says he was executed for not converting to Islam; another says Gragn asked him for something before killing him. No source quotes an offer to renounce. Primary source needed: Castanhoso's narrative (Whiteway 1902). Awaiting user decision." },
-        { "claim_en": "He met his death with courage", "status": "unverified", "evidence": "Interpretive. Not supported by a source. Accounts differ on how he died (torture, beheading). Awaiting user decision." }
+        { "claim_en": "Captured and brought before Gragn, he was put to death (approved narration)", "status": "verified", "evidence": "Castanhoso (Whiteway 1902, printed pp. 67-68): taken before the King, mocked, then the King 'with his own hand cut off his head'. OCR-derived text; check the printed page before publication. See HISTORY_CHECKS.md." },
+        { "claim_en": "He refused to renounce his faith (removed from narration; unresolved question)", "status": "unverified", "evidence": "Not in Castanhoso's account of the capture and death (pp. 67-68). The only faith language is Castanhoso's report that Cristóvão said he came 'to die for the faith of Christ' (p. 8). Secondary sources claim a conversion demand; none quote one." }
       ],
       "title": "መስዋዕትነት (Sacrifice)",
-      "narration_am": "ተማርኮ በግራኝ አህመድ ፊት ቢቀርብም፣ እምነቱን ለመካድ ፈቃደኛ አልሆነም። በዚህም ምክንያት በጀግንነት አንገቱን ሰጠ።",
-      "subtitle_en": "Captured and brought before Gragn, he refused to renounce his faith. He met his death with courage.",
+      "narration_am": "ተማርኮ በግራኝ አህመድ ፊት ቀረበ፤ በዚያም ተገደለ።",
+      "subtitle_en": "Captured and brought before Gragn, he was put to death.",
       "visual_am": "በጨለማ የተሞላ የኢትዮጵያ ደጋማ ጫካ ውስጥ የቆሰለው ክርስቶፈር ዳ ጋማ በግራኝ አህመድ ፊት ይቀርባል። ዳ ጋማ በኩራትና በጽናት ቀና ብሎ ይታያል። የመጨረሻው አፍታ በጥላ እና በምሳሌያዊ ምስል ይታያል።"
     },
     {
