@@ -105,3 +105,36 @@ No period description of his appearance was found. The look (clean-shaven, grey-
 - **Why:** the first live experiment call (`character_reference`, 384×384) returned HTTP 400, code 3030, "Your output has been flagged" from Cloudflare's content-safety filter. The failure is recorded in `runs.jsonl` and in `outputs/experiments/keyframe_20261126T153444Z/`. The previous prompt is kept in this paragraph for the record: it described Cristóvão in "16th-century Portuguese military clothing and armour".
 - **Scope:** only the character-reference prompt changed. The other 12 shots, the narration, and the subtitles are unchanged. Shot 8's image prompt still mentions a wounded commander, and it may be flagged in a later step.
 - **Historical status:** the prompt describes appearance only. It makes no historical claim, so the fact-check statuses are unchanged.
+
+## Correction: Ottoman artillery at Ofla (primary evidence found 2026-11-26)
+
+The Scene 4 change from "Ottoman artillery" to "Ottoman musketeers" (approved 2026-11-26) was based on the statement that "sources describe Ottoman-supported musketeers, not artillery". That statement came from secondary sources and was **incomplete**. Castanhoso, an eyewitness, records both. (Whiteway 1902; OCR scan; quotations to be checked against the printed page.)
+
+- **Printed p. 55**, after Gragn's appeal to the Turkish captain at Zebid: "there came nine hundred, all arquebusiers, very fine and good men ; he also sent him ten field bombards, knowing that what damage he had received from us was by artillery and matchlocks, for hitherto he had had no field pieces." Also: "twenty Turkish horsemen, with gilt stirrups, and their horses shod with iron".
+- **Printed p. 61**, the battle of 28 August 1542: "Moor came out with all his power, with one thousand Turks in advance, to give us battle : the artillery was in the van, all prepared ... At daybreak the artillery began to play ... by it and the matchlocks many on both sides were wounded."
+- **A letter quoted by Whiteway** (from the Ethiopian emperor, about printed p. 114) says Gragn "brought over six hundred Turks to help him, from Zebide, and thus succeeded", and later refers to "the bombards and matchlocks of the Turks".
+
+Consequences:
+- Turkish field artillery (bombards) at Ofla is **historically documented** in the primary source, alongside the 900 arquebusiers.
+- The original Amharic wording "በቱርኮች መድፍ" (Turkish artillery) was supported on this point. The approved replacement ("Ottoman musketeers") is accurate but omits a documented element.
+- `storyboard.json` scene 4 fact-check text still says sources describe musketeers, not artillery. It has **not** been changed, because storyboard changes need approval.
+- The force figures differ between passages (900 arrived; "one thousand Turks in advance" at the battle; "six hundred Turks" in the emperor's letter). The film should not state an exact number for the Turks without choosing and citing one source.
+
+Decision needed: keep the approved Scene 4 wording, or revise it to mention both musketeers and artillery (for example, "Ottoman musketeers and field artillery"), with a corrected fact-check record.
+
+### Scene 4 wording: APPROVED and applied 2026-11-26 (Amharic pending native-speaker review)
+
+Decision recorded 2026-11-26: revise Scene 4 to include both matchlockmen and field artillery. The fact-check records for Scenes 3 and 4 in `storyboard.json` were corrected the same day. The narration itself is unchanged until the exact text is approved.
+
+| | Text |
+|---|---|
+| Approved (current) Amharic | ነሐሴ 1542 በኦፍላ ምድር ከባድ ጦርነት ተከፈተ። በቁጥር ብልጫና በኦቶማን ጠመንጃ ያዦች የዳ ጋማ ጦር ተሸነፈ። |
+| Proposed Amharic | ነሐሴ 1542 በኦፍላ ምድር ከባድ ጦርነት ተከፈተ። በቁጥር ብልጫ፣ በኦቶማን ጠመንጃ ያዦችና በመድፍ የዳ ጋማ ጦር ተሸነፈ። |
+| Approved (current) English | In August 1542, a fierce battle erupted at Ofla. Outnumbered and facing Ottoman musketeers, Da Gama's forces were defeated. |
+| Proposed English | In August 1542, a fierce battle erupted at Ofla. Outnumbered and facing Ottoman musketeers and field artillery, Da Gama's forces were defeated. |
+
+Notes:
+- The only change is the addition of "and field artillery" (Amharic: "በመድፍ"). The date, the battle and the defeat are kept.
+- "Ottoman" qualifies the musketeers. "Field artillery" is left unqualified, because the source says the bombards were sent by the Turkish captain at Zebid but does not say who crewed every gun.
+- The alternative sentence about Gragn being reinforced describes events before the battle. That belongs to Scene 3, whose narration already mentions the 900 musketeers from Turkey.
+- The Amharic is a draft. A native speaker should check it, and the narration length must be re-timed once the voice-over exists.

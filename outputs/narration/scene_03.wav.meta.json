@@ -1,0 +1,8 @@
+{
+  "input_hash": "d106ab3d635f74575b34f00fed7a138965bd830f55d666a3eb46388ab77ac6bb",
+  "scene_id": "scene_03",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "duration_s": 10.06,
+  "human_review": "pending"
+}

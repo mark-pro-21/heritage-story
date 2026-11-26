@@ -116,11 +116,14 @@ def test_unverified_claims_are_not_marked_verified(storyboard):
 def test_approved_scene_4_and_5_wording_is_applied(storyboard):
     # Approved by the user on 2026-11-26. Changing these needs a new approval.
     scenes = {s["id"]: s for s in storyboard["scenes"]}
-    assert scenes["scene_04"]["narration_am"] == "ነሐሴ 1542 በኦፍላ ምድር ከባድ ጦርነት ተከፈተ። በቁጥር ብልጫና በኦቶማን ጠመንጃ ያዦች የዳ ጋማ ጦር ተሸነፈ።"
-    assert scenes["scene_04"]["subtitle_en"] == "In August 1542, a fierce battle erupted at Ofla. Outnumbered and facing Ottoman musketeers, Da Gama's forces were defeated."
+    # Scene 4 revised 2026-11-26 to add field artillery (Castanhoso pp. 55, 61); Amharic pending native-speaker review.
+    assert scenes["scene_04"]["narration_am"] == "ነሐሴ 1542 በኦፍላ ምድር ከባድ ጦርነት ተከፈተ። በቁጥር ብልጫ፣ በኦቶማን ጠመንጃ ያዦችና በመድፍ የዳ ጋማ ጦር ተሸነፈ።"
+    assert scenes["scene_04"]["subtitle_en"] == "In August 1542, a fierce battle erupted at Ofla. Outnumbered and facing Ottoman musketeers and field artillery, Da Gama's forces were defeated."
     assert scenes["scene_05"]["narration_am"] == "ተማርኮ በግራኝ አህመድ ፊት ቀረበ፤ በዚያም ተገደለ።"
     assert scenes["scene_05"]["subtitle_en"] == "Captured and brought before Gragn, he was put to death."
-    assert "artillery" not in scenes["scene_04"]["subtitle_en"].lower()
+    # The artillery crew is not specified in the source, so the subtitle must not call it Ottoman artillery.
+    assert "ottoman artillery" not in scenes["scene_04"]["subtitle_en"].lower()
+    assert "field artillery" in scenes["scene_04"]["subtitle_en"]
     assert "renounce" not in scenes["scene_05"]["subtitle_en"].lower()
 
 

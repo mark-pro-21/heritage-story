@@ -1,0 +1,9 @@
+{
+  "input_hash": "ef77ffe1f878695ffeeefd1e1c52d94c94704aa381d60ee1326d217936bfbc7f",
+  "scene_id": "scene_01",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "source": "EXP-03 outputs/narration_experiments/tts_20261126T173148Z (no new API call)",
+  "duration_s": 10.47,
+  "human_review": "pending"
+}

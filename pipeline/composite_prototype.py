@@ -144,8 +144,9 @@ def _paste(
     feet_y: int | None = None,
     shadow_width: int | None = None,
     colour_match: bool = True,
+    draw_shadow: bool = True,
 ) -> Image.Image:
-    """Colour-match, shadow and paste a character at an explicit position. Shared by all placements."""
+    """Colour-match, optionally shadow, and paste a character at an explicit position."""
     x0, x1 = max(0, left), min(frame_size[0], left + char_rgba.width)
     y0, y1 = max(0, top), min(frame_size[1], top + char_rgba.height)
     alpha = np.asarray(char_rgba.split()[3]).astype(np.float32) / 255.0
@@ -158,7 +159,7 @@ def _paste(
         feet_y = top + char_rgba.height - 4
     if shadow_width is None:
         shadow_width = char_rgba.width
-    if 0 <= feet_y < frame_size[1]:
+    if draw_shadow and 0 <= feet_y < frame_size[1]:
         shadow = ground_shadow(frame_size, left + char_rgba.width // 2, feet_y, shadow_width)
         shadow_layer = Image.new("RGBA", frame_size, (0, 0, 0, 0))
         shadow_layer.putalpha(shadow)
@@ -191,10 +192,40 @@ def cropped_to_figure(character_rgba: Image.Image) -> Image.Image:
     return character_rgba.convert("RGBA").crop(box) if box else character_rgba.convert("RGBA")
 
 
-# Images where the land mask was checked and found unreliable for distant placement (see SHOT8_PROTOTYPE.md
-# section 9). Distant figures are disabled there rather than inventing terrain.
-DISTANT_PLACEMENT_DISABLED = {"tigray_escarpment"}
-DISTANT_THRESHOLD = 0.08  # visible height at or below this counts as distant
+# Documented foreground objects or terrain features that hide a waist-up figure's missing lower body.
+# Each entry: landscape name -> list of (description, (x0, y0, x1, y1) box in the 1280x720 frame).
+# Empty: no occluder has been documented for any landscape yet, so no visible gap is allowed.
+LOWER_BODY_OCCLUDERS: dict[str, list[tuple[str, tuple[int, int, int, int]]]] = {}
+
+
+def horizon_geometry(visible_height_fraction: float, horizon_fraction: float,
+                     frame_size: tuple[int, int] = TARGET_SIZE) -> dict:
+    """Where the head, the waist (bottom of the cut-out) and the inferred feet fall, in frame pixels."""
+    fh = frame_size[1]
+    visible_h = int(round(fh * visible_height_fraction))
+    horizon_px = horizon_fraction * fh
+    top = int(round(horizon_px - HEAD_ABOVE_HORIZON * visible_h))
+    full_figure_h = visible_h / VISIBLE_FRACTION_OF_FIGURE
+    return {
+        "visible_h": visible_h,
+        "top": top,
+        "waist_y": top + visible_h,
+        "feet_y": int(round(horizon_px + FEET_BELOW_HORIZON * full_figure_h)),
+    }
+
+
+def missing_lower_body_visible(geometry: dict, left: int, width: int, frame_size: tuple[int, int],
+                               occluders: list[tuple[str, tuple[int, int, int, int]]] | None = None) -> bool:
+    """True if the gap between the waist and the frame bottom (or feet) is on screen and not fully occluded."""
+    fh = frame_size[1]
+    gap_top, gap_bottom = geometry["waist_y"], min(geometry["feet_y"], fh)
+    if gap_top >= fh or gap_bottom <= gap_top:
+        return False  # the waist is at or below the frame edge: nothing missing is visible
+    gap = (left, gap_top, left + width, gap_bottom)
+    for _desc, (x0, y0, x1, y1) in occluders or []:
+        if x0 <= gap[0] and y0 <= gap[1] and x1 >= gap[2] and y1 >= gap[3]:
+            return False  # a documented occluder covers the whole gap
+    return True
 
 
 def composite_at_horizon(
@@ -222,23 +253,32 @@ def composite_at_horizon(
     figure = figure.copy()
     figure.putalpha(fade_bottom(clean_alpha(figure.split()[3]), fade_px=max(8, visible_h // 12)))
 
-    horizon_px = horizon_fraction * fh
-    top = int(round(horizon_px - HEAD_ABOVE_HORIZON * visible_h))
+    geometry = horizon_geometry(visible_height_fraction, horizon_fraction, frame_size)
+    top, feet_y = geometry["top"], geometry["feet_y"]
     left = int(round(fw * 0.5 - figure.width / 2))
-    full_figure_h = visible_h / VISIBLE_FRACTION_OF_FIGURE
-    feet_y = int(round(horizon_px + FEET_BELOW_HORIZON * full_figure_h))
-    if require_land:
-        if landscape_name in DISTANT_PLACEMENT_DISABLED and visible_height_fraction <= DISTANT_THRESHOLD:
-            raise PlacementRejected(
-                f"distant placement disabled for {landscape_name}: the land mask is unreliable on its hazy valley"
-            )
-        check_distant_placement(frame, int(round(fw * 0.5)), feet_y)
+    # The cut-out is waist-up. Validate what is actually visible, not where the invisible feet would be.
+    if missing_lower_body_visible(geometry, left, figure.width, frame_size,
+                                  LOWER_BODY_OCCLUDERS.get(landscape_name or "", [])):
+        raise PlacementRejected(
+            f"missing lower body would be visible between y={geometry['waist_y']} and "
+            f"y={min(feet_y, fh)}; no documented occluder covers it"
+        )
+    if require_land and feet_y < fh:
+        if landscape_name == "lake_hashenge":
+            from pipeline import shoreline as _shore
+
+            ok, reason = _shore.placement_allowed(_shore.build_mask(frame_size), int(round(fw * 0.5)), feet_y)
+            if not ok:
+                raise PlacementRejected(f"lake_hashenge: {reason}")
+        else:
+            check_distant_placement(frame, int(round(fw * 0.5)), feet_y)
     shadow_width = int(round(figure.width * 1.1))
     if lighting:
         figure = _apply_lighting(figure, frame, lighting)
         colour_match = False  # the lighting adjustments replace the mean/spread match
+    # No ground shadow: a waist-up cut-out has no visible ground contact, so none is drawn or implied.
     return _paste(frame, figure, left, top, frame_size, feet_y=feet_y, shadow_width=shadow_width,
-                  colour_match=colour_match)
+                  colour_match=colour_match, draw_shadow=False)
 
 
 def _apply_lighting(figure: Image.Image, frame: Image.Image, mode: str) -> Image.Image:

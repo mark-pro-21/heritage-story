@@ -27,6 +27,10 @@ class Settings:
     daily_neuron_limit: int
     cloudflare_account_id: str | None
     cloudflare_api_token: str | None
+    gemini_api_key: str | None = None
+
+    def has_gemini_key(self) -> bool:
+        return bool(self.gemini_api_key)
 
     def has_cloudflare_credentials(self) -> bool:
         return bool(self.cloudflare_account_id and self.cloudflare_api_token)
@@ -39,7 +43,8 @@ class Settings:
             f"request_timeout_seconds={self.request_timeout_seconds}, "
             f"daily_neuron_limit={self.daily_neuron_limit}, "
             f"cloudflare_account_id={'<set>' if self.cloudflare_account_id else '<unset>'}, "
-            f"cloudflare_api_token={token})"
+            f"cloudflare_api_token={token}, "
+            f"gemini_api_key={'<set>' if self.gemini_api_key else '<unset>'})"
         )
 
 
@@ -88,6 +93,7 @@ def load_settings(env: Mapping[str, str] | None = None, env_file: Path | None = 
         daily_neuron_limit=daily_limit,
         cloudflare_account_id=values.get("CLOUDFLARE_ACCOUNT_ID") or None,
         cloudflare_api_token=values.get("CLOUDFLARE_API_TOKEN") or None,
+        gemini_api_key=values.get("GEMINI_API_KEY") or None,
     )
 
 
@@ -100,6 +106,7 @@ def main() -> int:
     print(f"Configuration source: {source}")
     print(f"  Cloudflare account ID: {'set' if settings.cloudflare_account_id else 'NOT SET'}")
     print(f"  Cloudflare API token:  {'set' if settings.cloudflare_api_token else 'NOT SET'}")
+    print(f"  Gemini API key:        {'set' if settings.gemini_api_key else 'NOT SET'}")
     print(f"  Daily neuron limit:    {settings.daily_neuron_limit}")
     print(f"  Max retries:           {settings.max_retries}")
     print(f"  Request timeout (s):   {settings.request_timeout_seconds}")

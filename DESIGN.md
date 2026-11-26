@@ -3,35 +3,47 @@
 ## Film
 
 - **Title:** The Sacrifice of Hashenge
-- **Subject:** Cristóvão da Gama's 1541–43 campaign in the Ethiopian Highlands, alongside Empress Sabla Wangel and Emperor Gelawdewos, against Imam Ahmad Gragn.
-- **Length:** 90 seconds, six scenes of about 15 seconds each, with the end card inside the 90 seconds.
-- **Narration:** Amharic, original text, unchanged.
-- **Subtitles:** English.
-- **Format:** 9:16 and 16:9 from the same storyboard.
+- **Subject:** Cristóvão da Gama's 1541–1543 campaign in the Ethiopian Highlands, with Empress Sabla Wangel and Emperor Gelawdewos, against Imam Ahmad.
+- **Length:** 63 seconds. Twelve shots total 60 seconds. The end card is 3 seconds and sits inside that total. `storyboard.json` is the source of the number.
+- **Narration:** Amharic, original text. The tools do not rewrite it.
+- **Subtitles:** English, timed to the measured narration.
+- **Formats:** 16:9 and 9:16 from the same storyboard.
 
-## Intended audience
+## Audience
 
-Not yet confirmed. The story is in Amharic, so the primary audience is likely Amharic speakers in Ethiopia and the diaspora, with English subtitles reaching a wider audience. This must be confirmed with you.
+- **Primary:** Amharic-speaking Ethiopian viewers interested in Ethiopian history and heritage.
+- **Secondary:** international viewers, reached through English subtitles.
+- **Platforms:** 9:16 for vertical short-video feeds. 16:9 for a horizontal player.
 
-## Viewing platform
+## Intended feeling
 
-Not yet confirmed. Vertical 9:16 is aimed at short-video platforms. Horizontal 16:9 is aimed at YouTube and similar.
+An elegant historical short. The viewer should feel the courage and the cost of the campaign, and leave with sacrifice, resilience, and the historical weight of the story. It should not feel like a slideshow of unreviewed AI images.
 
-## Intended emotional outcome
+## Six scenes
 
-Not yet defined. Working hypothesis from the source material: the viewer should feel the courage and cost of the campaign, and understand how it helped secure Ethiopian sovereignty.
+| Scene | Title | Feeling |
+|---|---|---|
+| 1 | Family legacy | Duty. The expedition leaves from the family story |
+| 2 | Northern highlands | Arrival and scale of the land |
+| 3 | Camp at Lake Hashenge | Waiting, rain, an army nearby |
+| 4 | Battle of Ofla | Conflict. No graphic violence |
+| 5 | Sacrifice | Loss, kept dignified. The execution is not shown |
+| 6 | The fruit of sacrifice | Aftermath and resilience |
 
-## Shot reasons
+## Visual rules
 
-Each shot's purpose is recorded in `storyboard.json` (`shots[].purpose`). Scene 1 is under review: the visual shows Vasco da Gama as a living figure, which is historically impossible because he died in 1524. A decision on that is pending.
+- Highland landscape around Ofla and Lake Hashenge: open, terraced, dry light, not a generic green forest.
+- Palette: antique gold, bronze, charcoal, ivory, earth.
+- Faces, clothing, and proportions must stay consistent once a character is approved. That approval has not happened. All 12 shots are `draft`.
+- People on screen are artistic reconstructions. No verified likeness was found. See `CHARACTER_VISUAL_SPECIFICATION.md` and `HISTORY_CHECKS.md`.
+- Scene 5 does not depict the killing. The narration follows Castanhoso's account that the king cut off Cristóvão's head. It does not claim a demand to renounce his faith, because that demand is not in the account.
 
-## User tests
+## Sound
 
-Not yet conducted. Both tests require real audience members. No feedback has been recorded, and none should be recorded until the tests happen.
+- Narration is the Gemini voice Charon. It is a synthetic voice, not a cloned person.
+- The music in this cut is a local sine-tone drone. It is not an original AI score. An original score is still open.
+- The end card says: "This film was created with AI-assisted tools."
 
-- **Test 1, radio cut:** Amharic narration over placeholder music on a black screen, shown to at least three members of the intended audience. Record what they understood, felt, found unclear, and suggested.
-- **Test 2, near-final film:** shown to at least three people. Record reactions to story clarity, visual quality, narration quality, and music balance, plus the changes made.
+## What a finished film still needs
 
-## What changed because of the tests
-
-None yet.
+Approved character references, keyframes that replace the licensed stills, moving shots, an original score, a native Amharic review of all six scenes, and an audience test with at least three primary viewers. No audience test has been run.

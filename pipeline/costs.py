@@ -2,8 +2,7 @@
 
 These are ESTIMATES. They use the published rates and an assumed tiling rule (ceil of each dimension
 divided by 512). Cloudflare does not state a rounding rule for non-512 sizes on the pages checked, so
-the real bill may differ. Measured numbers, if any, come from the dashboard and must be recorded
-separately in COSTS.md.
+the real bill may differ. Measured numbers, if any, come from the provider dashboard.
 
 Sources: Cloudflare pricing page (per-tile rates for @cf/black-forest-labs/flux-2-klein-4b)
 and the Workers AI neuron price ($0.011 per 1,000 neurons).

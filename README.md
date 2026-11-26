@@ -1,104 +1,130 @@
-# The Sacrifice of Hashenge: AI heritage short
+# The Sacrifice of Hashenge
 
-A reproducible AI pipeline that turns `storyboard.json` into a 90-second Amharic-narrated historical short, with English subtitles, exported in 9:16 and 16:9.
+A 63-second historical short about Cristóvão da Gama’s 1541–1543 campaign in the Ethiopian Highlands, told with Empress Sabla Wangel and Emperor Gelawdewos against Imam Ahmad. Narration is Amharic. Subtitles are English. The same storyboard produces a 16:9 film and a 9:16 film.
 
-**Status: milestone 2–3 (foundation and engineering core).** Working and tested: the storyboard contract (JSON Schema plus cross-field validation), retry with backoff, input-hash caching, and the `runs.jsonl` logger with secret redaction. The keyframe provider (FLUX.2 klein 4B on Cloudflare Workers AI) and its controlled experiment are implemented and tested with mocked HTTP. **No live call has been made yet**, because credentials have not been added. The other production stages (shots, music, narration, assembly) are still placeholders. The one-command film run does not exist yet, so this README does not claim it does. Historical checks are in [HISTORY_CHECKS.md](HISTORY_CHECKS.md).
+`storyboard.json` is the only shared input. The pipeline reads it, checks it, and builds audio and picture from it. Amharic narration is not rewritten by the tools.
 
-## Prerequisites
+## What you can watch
 
-- Python 3.11 or newer (developed on 3.14)
-- git
-- FFmpeg (needed from milestone 4; not yet required for validation)
+These files are a **provisional** cut: licensed stills with slow camera moves, the Amharic radio track, and English subtitles burned into the picture. They are not the finished film. Character keyframes are not approved, the music is a placeholder tone, and all 12 shots are still `draft`.
 
-## Installation
+| What | Path |
+|---|---|
+| Radio cut (narration, placeholder music, subtitles) | `outputs/radio_cut/radio_cut.mp3` |
+| 16:9 film | `outputs/film/heritage_short_16x9.mp4` |
+| 9:16 film | `outputs/film/heritage_short_9x16.mp4` |
+
+## The story
+
+Six scenes, twelve shots (60 seconds) and a 3-second end card. The end card includes: “This film was created with AI-assisted tools.”
+
+| Scene | English title |
+|---|---|
+| 1 | Family legacy |
+| 2 | To the mountains of northern Ethiopia |
+| 3 | Camp at Lake Hashenge |
+| 4 | Battle of Ofla |
+| 5 | Sacrifice |
+| 6 | The fruit of sacrifice |
+
+On-screen people are artistic reconstructions. No verified likeness was found for them. Costume and claim checks live in the research notes listed at the end.
+
+## Setup
+
+You need Python 3.11 or newer and FFmpeg (`winget install Gyan.FFmpeg` on Windows). The pipeline also looks for FFmpeg in the WinGet links folder, or in the `FFMPEG` environment variable.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
-```
-
-## Environment configuration
-
-```powershell
 copy .env.example .env
 ```
 
-Fill in `.env` with your own keys. `.env` is git-ignored. Never commit it.
+Put keys only in `.env`. That file is git-ignored. Real environment variables override it.
 
-### Adding the Cloudflare credentials (local only)
+| Variable | Used for |
+|---|---|
+| `GEMINI_API_KEY` | Amharic narration (Gemini TTS, voice Charon) |
+| `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` | Keyframe experiments (FLUX.2 klein 4B). Not required for the radio cut or the provisional film |
+| `DAILY_NEURON_LIMIT` | Daily cap for image calls. Default `10000` |
+| `MAX_RETRIES`, `REQUEST_TIMEOUT_SECONDS` | Provider calls |
 
-You never need to paste a token into chat. Add it on your own machine:
-
-1. Find your **account ID** in the Cloudflare dashboard (the Workers AI page or the account home page).
-2. Create an **API token** at <https://dash.cloudflare.com/profile/api-tokens>. If you build a custom token, give it the two Workers AI permissions named **Workers AI - Read** and **Workers AI - Edit**, and nothing else. Copy the token once, when it is shown. Cloudflare will not show it again.
-3. In the project folder, copy the template and edit it in a text editor:
-   ```powershell
-   copy .env.example .env
-   notepad .env
-   ```
-4. Set the two lines:
-   ```
-   CLOUDFLARE_ACCOUNT_ID=your-account-id
-   CLOUDFLARE_API_TOKEN=your-token
-   ```
-5. Save the file. `.env` is listed in `.gitignore`. Check with `git check-ignore -v .env`, which should print a match.
-6. Check the setup without showing the token:
-   ```powershell
-   python -m pipeline.config
-   ```
-   It should print `Cloudflare account ID: set` and `Cloudflare API token:  set`. It exits with status 0 when both are set, and 1 otherwise.
-
-Real environment variables override `.env`, so you can also set them per session with `$env:CLOUDFLARE_API_TOKEN = "..."` in PowerShell. The token is never printed, logged, or written to `runs.jsonl`.
-
-### Cost control
-
-`DAILY_NEURON_LIMIT` (default `10000`, the free daily allocation) caps estimated usage per UTC day. Every call is checked against it before it is sent. Lower the value to be stricter.
-
-### Keyframe experiment (FLUX.2 klein 4B)
-
-Makes four calls: a 384×384 character reference, a text-only 720×1280 portrait, a reference-guided portrait, and a reference-guided 1280×720 landscape. Artifacts go to `outputs/experiments/keyframe_<UTC time>/`.
+Check what is set, without printing secrets:
 
 ```powershell
-python -m pipeline.experiment_keyframe
+python -m pipeline.config
 ```
 
-Without credentials it prints what to add and sends nothing.
+## Commands
 
-## Validate the storyboard
+Rebuild both films from the storyboard and the cached narration. This does not call an API:
 
 ```powershell
-python -m pipeline.validate storyboard.json
+python main.py
+```
+
+The same steps, separately:
+
+```powershell
+python -m pipeline validate
+python -m pipeline narration
+python -m pipeline radio-cut
+python -m pipeline.export_film
+```
+
+`validate` checks `storyboard.json` against `schema/storyboard.schema.json`, then checks the rules the schema cannot express: durations add up to 63 seconds, every shot belongs to a scene, character references exist, and seeds are unique.
+
+`narration` only prints a plan. It does not call the API. Generate a scene only when you mean to spend credit:
+
+```powershell
+python -m pipeline.narration --generate scene_02
+```
+
+Each scene is cached by model, voice, and the exact Amharic text. A change to one scene regenerates that scene only. New audio is marked `human_review=pending` until a person accepts it.
+
+`radio-cut` mixes the cached narration over placeholder music, ducks the music under the voice, loudness-normalises the mix (about −16 LUFS, true peak near −1.5 dBTP), and writes English subtitles timed to the measured audio. It never calls an API. The report is `preview` until every scene has narration and that narration is approved.
+
+`export_film` builds both aspect ratios from the stills already in the repo and the radio-cut audio. Run `radio-cut` first.
+
+Tests:
+
+```powershell
 python -m pytest
 ```
 
-The validator checks the JSON Schema, then the cross-field rules: shot durations plus the end card equal the film duration, every shot points at a real scene, and character references exist.
+## How a run is put together
 
-## Run the pipeline
+| Step | Module | What it does |
+|---|---|---|
+| Validate | `pipeline/validate.py` | Schema and cross-field rules |
+| Timeline | `pipeline/timeline.py` | Scene times from shot durations. Narration starts 0.4 s after each scene cut |
+| Narration | `pipeline/narration.py` | One WAV per scene |
+| Music | `pipeline/music.py` | Local sine-tone bed. Not a score |
+| Assembly | `pipeline/assemble.py` | Radio cut, loudness, SRT |
+| Film export | `pipeline/export_film.py` | Provisional 16:9 and 9:16 MP4s |
+| Providers | `pipeline/providers/` | Gemini TTS and the Cloudflare image client |
+| Run log | `pipeline/logging_config.py` | Appends `runs.jsonl`. Credentials are redacted |
 
-Not yet available. Planned command, from milestone 4 onward:
+Image experiments (`experiment_keyframe`, `experiment_shot8`, `experiment_ethiopia`) and the local composite tools (`composite_prototype`, `shoreline`, `land_mask`, `lighting`) are separate from the film export. They do not approve a shot. Production keyframes and moving shots are not built yet. Shots stay `draft` until a person marks them `approved`.
 
-```powershell
-python -m pipeline film
-```
+## Licences and labelling
 
-## Expected outputs
+- The Lake Hashenge landscape is Wikimedia Commons file `Lake_Hashenge.jpg`, uploaded by Melakuweb on 29 October 2018 as their own work, under **CC BY-SA 3.0**. Credit Melakuweb, link the licence, say the image was modified, and share derivatives under CC BY-SA 3.0 or a compatible licence. The source note is `outputs/prototype/sources/LANDSCAPE_SOURCE.md`.
+- Narration uses the built-in Gemini voice Charon. No person’s voice is cloned. Only the public narration text is sent.
+- Placeholder music is synthesised locally. It is not a licensed score.
+- Do not put a photograph of a living person, or an AI portrait treated as a real likeness, in `references/` without recording who is depicted, the source, the licence, and permission.
 
-Planned, in `outputs/`: keyframes, shot clips, narration audio per scene, the chosen music track, and `outputs/final/` with the 9:16 and 16:9 MP4s. Nothing has been generated yet.
+The written report for the assignment is [REPORT.md](REPORT.md).
 
-## Cost considerations
+## Research notes
 
-Measured costs are recorded in [COSTS.md](COSTS.md). Nothing has been measured yet.
+- [HISTORY_CHECKS.md](HISTORY_CHECKS.md) — which narration claims are verified, partial, unverified, or disputed
+- [CHARACTER_VISUAL_SPECIFICATION.md](CHARACTER_VISUAL_SPECIFICATION.md) — what is documented about each figure, and what is interpretation
+- [COSTUME_REFERENCES.md](COSTUME_REFERENCES.md) — clothing and armour evidence
 
-## Troubleshooting
+## Still open before a finished film
 
-Failures and their fixes are recorded in [FAILURES.md](FAILURES.md).
-
-## Documents
-
-- [DESIGN.md](DESIGN.md): audience, intent, and user tests
-- [ARCHITECTURE.md](ARCHITECTURE.md): stages, contracts, caching, failure handling
-- [EXPERIMENTS.md](EXPERIMENTS.md): hypothesis, change, result
-- [FAILURES.md](FAILURES.md): what broke and how it was handled
-- [COSTS.md](COSTS.md): measured latency, GPU minutes, cost
-- [ETHICS.md](ETHICS.md): consent, licences, AI labelling
+- Native review of all six Amharic scenes
+- An original score, and sound effects with recorded licences
+- Approved character references and keyframes
+- Animated shots that replace the stills

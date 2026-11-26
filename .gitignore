@@ -13,8 +13,22 @@ venv/
 build/
 dist/
 
-# Generated media and logs (regenerable; the final MP4s are attached to the release, not Git)
+# Generated media. Final MP4s go on the GitHub release, not in Git.
+# Narration and the stills below stay in Git so `python main.py` can rebuild the films.
 outputs/**
+!outputs/narration/
+!outputs/narration/*.wav
+!outputs/narration/*.meta.json
+!outputs/prototype/
+!outputs/prototype/composite_shot8_lake_hashenge.png
+!outputs/prototype/sources/
+!outputs/prototype/sources/gira_kahsu_film_adjusted.jpg
+!outputs/prototype/sources/gragn_ahmed_film_16x9.jpg
+!outputs/prototype/sources/gragn_ahmed_film_9x16.jpg
+!outputs/prototype/sources/hashenge_finale_film_16x9.jpg
+!outputs/prototype/sources/hashenge_finale_film_9x16.jpg
+!outputs/prototype/sources/ofla_candidates/
+!outputs/prototype/sources/ofla_candidates/hashenge_lake_haimanotmitiku_cc_by_sa_4.0.jpg
 !outputs/**/.gitkeep
 logs/**
 !logs/.gitkeep

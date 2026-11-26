@@ -3,8 +3,11 @@
     "title": "The Sacrifice of Hashenge",
     "language": "am",
     "subtitle_language": "en",
-    "duration_seconds": 90,
-    "aspect_ratios": ["9:16", "16:9"],
+    "duration_seconds": 63.0,
+    "aspect_ratios": [
+      "9:16",
+      "16:9"
+    ],
     "visual_style": "cinematic historical epic, photorealistic, 1540s Ethiopian Highlands"
   },
   "style": {
@@ -47,16 +50,32 @@
   "music": {
     "type": "instrumental",
     "mood": "solemn, emotional, heroic, restrained; Ethiopian and Portuguese instrumentation avoided unless approved",
-    "duration_seconds": 90
+    "duration_seconds": 63.0
   },
   "scenes": [
     {
       "id": "scene_01",
       "fact_checks": [
-        { "claim_en": "Cristóvão da Gama was sent by his brother Estêvão with about 400 Portuguese musketeers", "status": "partially_supported", "evidence": "Wikipedia (Cristóvão da Gama): sent by Estêvão, Viceroy of India, with about 400 musketeers; another source gives about 290 at Wofla. Counts vary." },
-        { "claim_en": "Cristóvão was the son of Vasco da Gama", "status": "unverified", "evidence": "Not checked in this session. Verify against a genealogical or scholarly source before the subtitle is treated as fact." },
-        { "claim_en": "The force crossed the Red Sea", "status": "partially_supported", "evidence": "Sources say the force was sent from Massawa, a Red Sea port, to help Emperor Gelawdewos. The sea crossing itself is not described." },
-        { "claim_en": "Vasco da Gama was dead before the campaign (visual correction)", "status": "verified", "evidence": "Died in Cochin, 24 December 1524: Britannica and Wikipedia." }
+        {
+          "claim_en": "Cristóvão da Gama was sent by his brother Estêvão with about 400 Portuguese musketeers",
+          "status": "partially_supported",
+          "evidence": "Wikipedia (Cristóvão da Gama): sent by Estêvão, Viceroy of India, with about 400 musketeers; another source gives about 290 at Wofla. Counts vary."
+        },
+        {
+          "claim_en": "Cristóvão was the son of Vasco da Gama",
+          "status": "unverified",
+          "evidence": "Not checked in this session. Verify against a genealogical or scholarly source before the subtitle is treated as fact."
+        },
+        {
+          "claim_en": "The force crossed the Red Sea",
+          "status": "partially_supported",
+          "evidence": "Sources say the force was sent from Massawa, a Red Sea port, to help Emperor Gelawdewos. The sea crossing itself is not described."
+        },
+        {
+          "claim_en": "Vasco da Gama was dead before the campaign (visual correction)",
+          "status": "verified",
+          "evidence": "Died in Cochin, 24 December 1524: Britannica and Wikipedia."
+        }
       ],
       "title": "የቤተሰብ ውርስ (Family legacy)",
       "narration_am": "የታላቁ አሳሽ ቫስኮ ዳ ጋማ ልጅ ክርስቶፈር ዳ ጋማ፣ በወንድሙ እስቴቫኦ ተልዕኮ ከ400 የፖርቹጋል ወታደሮች ጋር ኢትዮጵያን ለመርዳት ቀይ ባህርን ተሻገረ።",
@@ -66,9 +85,21 @@
     {
       "id": "scene_02",
       "fact_checks": [
-        { "claim_en": "Guided by Empress Sabla Wangel", "status": "partially_supported", "evidence": "One secondary source: on Queen Sabla Wengel's advice, da Gama made winter camp at Wofla near Lake Ashenge. It does not say she guided the march." },
-        { "claim_en": "They crossed the rugged mountains of northern Ethiopia", "status": "unverified", "evidence": "Not confirmed by the sources checked. Plausible from the geography, but route details are not established." },
-        { "claim_en": "They won early victories against Ahmad Gragn (consecutive victories)", "status": "unverified", "evidence": "One secondary account says the first battle went to the Portuguese and that Gragn was wounded. No source confirmed consecutive victories. Needs Castanhoso (Whiteway 1902) or a scholarly source." }
+        {
+          "claim_en": "Guided by Empress Sabla Wangel",
+          "status": "partially_supported",
+          "evidence": "One secondary source: on Queen Sabla Wengel's advice, da Gama made winter camp at Wofla near Lake Ashenge. It does not say she guided the march."
+        },
+        {
+          "claim_en": "They crossed the rugged mountains of northern Ethiopia",
+          "status": "unverified",
+          "evidence": "Not confirmed by the sources checked. Plausible from the geography, but route details are not established."
+        },
+        {
+          "claim_en": "They won early victories against Ahmad Gragn (consecutive victories)",
+          "status": "unverified",
+          "evidence": "One secondary account says the first battle went to the Portuguese and that Gragn was wounded. No source confirmed consecutive victories. Needs Castanhoso (Whiteway 1902) or a scholarly source."
+        }
       ],
       "title": "ወደ ሰሜን ኢትዮጵያ ተራሮች (To the mountains of northern Ethiopia)",
       "narration_am": "በእቴጌ ሰብለ ወንጌል እየተመሩ፣ የሰሜን ኢትዮጵያን አስቸጋሪ ተራሮች አቋርጠው የግራኝ አህመድን ሰራዊት በተከታታይ ድል ነሱ።",
@@ -78,8 +109,16 @@
     {
       "id": "scene_03",
       "fact_checks": [
-        { "claim_en": "Heavy rains halted their march", "status": "partially_supported", "evidence": "Castanhoso (Whiteway 1902, p. 9): local leaders told the Portuguese that winter had begun, 'which in those parts is very violent and causes the rivers to swell', and advised staying in a city under their rule until the end of October. That is an earlier episode, not a halt at Lake Ashenge. Secondary sources also say the rains stopped the pursuit before the Wofla winter camp. 'Halted the march' is a framing, not a documented event." },
-        { "claim_en": "Gragn surrounded them with Ottoman musketeers", "status": "partially_supported", "evidence": "Wikipedia (Cristóvão da Gama): about 900 Ottoman Turkish musketeers among about 2,900 musketeers in total. The 'surrounded' claim is not confirmed." }
+        {
+          "claim_en": "Heavy rains halted their march",
+          "status": "partially_supported",
+          "evidence": "Castanhoso (Whiteway 1902, p. 9): local leaders told the Portuguese that winter had begun, 'which in those parts is very violent and causes the rivers to swell', and advised staying in a city under their rule until the end of October. That is an earlier episode, not a halt at Lake Ashenge. Secondary sources also say the rains stopped the pursuit before the Wofla winter camp. 'Halted the march' is a framing, not a documented event."
+        },
+        {
+          "claim_en": "Gragn surrounded them with Ottoman musketeers",
+          "status": "partially_supported",
+          "evidence": "Castanhoso (Whiteway 1902, p. 55): after Gragn's appeal to the Turkish captain at Zebid, 'there came nine hundred, all arquebusiers'. Also Wikipedia (Cristóvão da Gama): about 900 Ottoman Turkish musketeers. The 'surrounded' claim is not confirmed. Updated 2026-11-26."
+        }
       ],
       "title": "የሃሸንጌ ሐይቅ ሰፈራ (Camp at Lake Hashenge)",
       "narration_am": "ሆኖም ሃሸንጌ ሐይቅ ሲደርሱ ክረምት ገባ። ይህንን ክፍተት የተጠቀመው ግራኝ አህመድ፣ ከቱርክ ያስመጣቸውን 900 ጠመንጃ ያዦች አሰልፎ ከበባቸው።",
@@ -89,23 +128,60 @@
     {
       "id": "scene_04",
       "fact_checks": [
-        { "claim_en": "In August 1542, a fierce battle erupted at Ofla", "status": "verified", "evidence": "Battle of Wofla (Ofla), 28 August 1542, near Lake Ashenge: Wikipedia. One source gives 29 August for the death; the battle date is consistent." },
-        { "claim_en": "Overwhelmed by superior numbers", "status": "partially_supported", "evidence": "Portuguese about 400 musketeers vs Gragn's about 2,900 musketeers (Wikipedia). Counts vary by source." },
-        { "claim_en": "Ottoman musketeers (replaces the earlier 'Ottoman artillery' wording; approved 2026-11-26)", "status": "partially_supported", "evidence": "Sources describe Ottoman-supported musketeers, not artillery (Wikipedia: Cristóvão da Gama; Battle of Wofla). Matchlock vs artillery is not stated in every source." },
-        { "claim_en": "Da Gama's forces were defeated", "status": "verified", "evidence": "The Adal-Ottoman side won at Wofla; the Portuguese force was largely destroyed (Wikipedia; secondary sources)." },
-        { "claim_en": "He was wounded", "status": "unverified", "evidence": "Not found in the sources checked. The reference to a wounded arm is an artistic choice in the visuals and must not be presented as historical fact." }
+        {
+          "claim_en": "In August 1542, a fierce battle erupted at Ofla",
+          "status": "verified",
+          "evidence": "Battle of Wofla (Ofla), 28 August 1542, near Lake Ashenge: Wikipedia. One source gives 29 August for the death; the battle date is consistent."
+        },
+        {
+          "claim_en": "Overwhelmed by superior numbers",
+          "status": "partially_supported",
+          "evidence": "Portuguese about 400 musketeers vs Gragn's about 2,900 musketeers (Wikipedia). Counts vary by source."
+        },
+        {
+          "claim_en": "Ottoman musketeers (replaces the earlier 'Ottoman artillery' wording; approved 2026-11-26)",
+          "status": "verified",
+          "evidence": "Castanhoso (Whiteway 1902): p. 55, nine hundred arquebusiers sent from Zebid; p. 61, at Ofla 'one thousand Turks in advance' and casualties from 'the artillery' and 'the matchlocks'. Figures differ between passages; do not state an exact number. Updated 2026-11-26."
+        },
+        {
+          "claim_en": "Field artillery on Gragn's side at Ofla (in narration from 2026-11-26; Amharic pending native-speaker review; crew identity not specified)",
+          "status": "verified",
+          "evidence": "Castanhoso (Whiteway 1902): p. 55, 'ten field bombards' sent to Gragn, who 'hitherto had had no field pieces'; p. 61, 'the artillery was in the van ... At daybreak the artillery began to play'. Corrects the earlier statement that sources describe musketeers, not artillery, which was based on secondary sources only. Added 2026-11-26."
+        },
+        {
+          "claim_en": "Da Gama's forces were defeated",
+          "status": "verified",
+          "evidence": "The Adal-Ottoman side won at Wofla; the Portuguese force was largely destroyed (Wikipedia; secondary sources)."
+        },
+        {
+          "claim_en": "He was wounded",
+          "status": "unverified",
+          "evidence": "Not found in the sources checked. The reference to a wounded arm is an artistic choice in the visuals and must not be presented as historical fact."
+        }
       ],
       "title": "የኦፍላ ጦርነት (Battle of Ofla)",
-      "narration_am": "ነሐሴ 1542 በኦፍላ ምድር ከባድ ጦርነት ተከፈተ። በቁጥር ብልጫና በኦቶማን ጠመንጃ ያዦች የዳ ጋማ ጦር ተሸነፈ።",
-      "subtitle_en": "In August 1542, a fierce battle erupted at Ofla. Outnumbered and facing Ottoman musketeers, Da Gama's forces were defeated.",
+      "narration_am": "ነሐሴ 1542 በኦፍላ ምድር ከባድ ጦርነት ተከፈተ። በቁጥር ብልጫ፣ በኦቶማን ጠመንጃ ያዦችና በመድፍ የዳ ጋማ ጦር ተሸነፈ።",
+      "subtitle_en": "In August 1542, a fierce battle erupted at Ofla. Outnumbered and facing Ottoman musketeers and field artillery, Da Gama's forces were defeated.",
       "visual_am": "በኦፍላ ሜዳ ላይ ከባድ ጦርነት ይካሄዳል። የመድፍ ጭስና የጥይት እሩምታ ሰማዩን ይሞላሉ። የፖርቹጋል ወታደሮች በቁጥር በሚበልጠው ሰራዊት ሲጠቁ ይታያሉ። ክርስቶፈር ዳ ጋማ ወታደሮቹን እየመራ ሳለ በእጁ ላይ ይቆስላል።"
     },
     {
       "id": "scene_05",
       "fact_checks": [
-        { "claim_en": "He was captured", "status": "verified", "evidence": "Sources agree he was captured after the battle (Wikipedia; secondary sources). Reported with 14 comrades while fleeing." },
-        { "claim_en": "Captured and brought before Gragn, he was put to death (approved narration)", "status": "verified", "evidence": "Castanhoso (Whiteway 1902, printed pp. 67-68): taken before the King, mocked, then the King 'with his own hand cut off his head'. OCR-derived text; check the printed page before publication. See HISTORY_CHECKS.md." },
-        { "claim_en": "He refused to renounce his faith (removed from narration; unresolved question)", "status": "unverified", "evidence": "Not in Castanhoso's account of the capture and death (pp. 67-68). The only faith language is Castanhoso's report that Cristóvão said he came 'to die for the faith of Christ' (p. 8). Secondary sources claim a conversion demand; none quote one." }
+        {
+          "claim_en": "He was captured",
+          "status": "verified",
+          "evidence": "Sources agree he was captured after the battle (Wikipedia; secondary sources). Reported with 14 comrades while fleeing."
+        },
+        {
+          "claim_en": "Captured and brought before Gragn, he was put to death (approved narration)",
+          "status": "verified",
+          "evidence": "Castanhoso (Whiteway 1902, printed pp. 67-68): taken before the King, mocked, then the King 'with his own hand cut off his head'. OCR-derived text; check the printed page before publication. See HISTORY_CHECKS.md."
+        },
+        {
+          "claim_en": "He refused to renounce his faith (removed from narration; unresolved question)",
+          "status": "unverified",
+          "evidence": "Not in Castanhoso's account of the capture and death (pp. 67-68). The only faith language is Castanhoso's report that Cristóvão said he came 'to die for the faith of Christ' (p. 8). Secondary sources claim a conversion demand; none quote one."
+        }
       ],
       "title": "መስዋዕትነት (Sacrifice)",
       "narration_am": "ተማርኮ በግራኝ አህመድ ፊት ቀረበ፤ በዚያም ተገደለ።",
@@ -115,9 +191,21 @@
     {
       "id": "scene_06",
       "fact_checks": [
-        { "claim_en": "Surviving soldiers joined Emperor Gelawdewos", "status": "partially_supported", "evidence": "Secondary sources: survivors evaded capture and linked up with Gelawdewos's army, asking him to avenge Cristóvão. Wikipedia (Wayna Daga)." },
-        { "claim_en": "Six months later, at Wayna Daga", "status": "verified", "evidence": "Battle of Wayna Daga about 21 February 1543 (Wikipedia; secondary sources). Wofla was 28 August 1542, about six months earlier." },
-        { "claim_en": "Ethiopia secured victory at Wayna Daga", "status": "verified", "evidence": "Gragn was killed and his forces fled, causing the Adal retreat from Ethiopia (Wikipedia; secondary sources)." }
+        {
+          "claim_en": "Surviving soldiers joined Emperor Gelawdewos",
+          "status": "partially_supported",
+          "evidence": "Secondary sources: survivors evaded capture and linked up with Gelawdewos's army, asking him to avenge Cristóvão. Wikipedia (Wayna Daga)."
+        },
+        {
+          "claim_en": "Six months later, at Wayna Daga",
+          "status": "verified",
+          "evidence": "Battle of Wayna Daga about 21 February 1543 (Wikipedia; secondary sources). Wofla was 28 August 1542, about six months earlier."
+        },
+        {
+          "claim_en": "Ethiopia secured victory at Wayna Daga",
+          "status": "verified",
+          "evidence": "Gragn was killed and his forces fled, causing the Adal retreat from Ethiopia (Wikipedia; secondary sources)."
+        }
       ],
       "title": "የመስዋዕትነቱ ፍሬ (The fruit of sacrifice)",
       "narration_am": "ዳ ጋማ በኦፍላ ቢወድቅም፣ የተረፉት ወታደሮቹ ከአጼ ገላውዴዎስ ጋር ተቀላቅለው ከስድስት ወር በኋላ በወይና ደጋ የኢትዮጵያን ሉዓላዊነት አስመለሱ።",
@@ -127,112 +215,178 @@
   ],
   "shots": [
     {
-      "id": "shot_01", "scene_id": "scene_01", "duration_seconds": 7.5,
+      "id": "shot_01",
+      "scene_id": "scene_01",
+      "duration_seconds": 6.0,
       "purpose": "Establish the sea voyage and the Portuguese expedition",
       "image_prompt_en": "Historically inspired painted portrait of Vasco da Gama, the 16th-century Portuguese explorer, displayed in a dim interior beside an old nautical map of the Indian Ocean route, warm candlelight, muted colours, painterly archival feel, no text, no modern objects.",
       "motion_prompt_en": "Slow cinematic push-in on the portrait and the old map; faint candlelight flicker; then a gentle cut toward the next shot.",
       "character_refs": [],
       "seed": 1001,
-      "review": { "status": "draft", "note": "Visual direction approved by user (2026-11-26): portrait or old map of Vasco da Gama, not a living figure. Keyframe still needs visual review before video generation." }
+      "review": {
+        "status": "draft",
+        "note": "Visual direction approved by user (2026-11-26): portrait or old map of Vasco da Gama, not a living figure. Keyframe still needs visual review before video generation."
+      }
     },
     {
-      "id": "shot_02", "scene_id": "scene_01", "duration_seconds": 7,
+      "id": "shot_02",
+      "scene_id": "scene_01",
+      "duration_seconds": 5.9,
       "purpose": "Estêvão hands the sword to Cristóvão; the main emotional focus of scene 1",
       "image_prompt_en": "Intimate historical scene on the Red Sea coast, 16th century: Estêvão da Gama, an older Portuguese officer, hands a sword to his younger brother Cristóvão da Gama, who receives it with a serious, responsible expression; golden hour light, 16th-century clothing, symbolising family legacy and the start of a mission, photorealistic, no text.",
       "motion_prompt_en": "Slow push-in on the hands and the sword as it is handed over; Cristóvão's face in focus as he accepts it; subtle wind in clothing; serious atmosphere.",
-      "character_refs": ["estevao_da_gama", "cristovao_da_gama"],
+      "character_refs": [
+        "estevao_da_gama",
+        "cristovao_da_gama"
+      ],
       "seed": 1002,
-      "review": { "status": "draft", "note": "Visual direction approved by user (2026-11-26). Estêvão is now in style.character_references as an artistic interpretation. Keyframe still needs visual review." }
+      "review": {
+        "status": "draft",
+        "note": "Visual direction approved by user (2026-11-26). Estêvão is now in style.character_references as an artistic interpretation. Keyframe still needs visual review."
+      }
     },
     {
-      "id": "shot_03", "scene_id": "scene_02", "duration_seconds": 7.5,
+      "id": "shot_03",
+      "scene_id": "scene_02",
+      "duration_seconds": 4.8,
       "purpose": "Wide view of the northern Ethiopian mountains and the marching column",
       "image_prompt_en": "Breathtaking cinematic wide shot of the rugged Ethiopian Highlands in the 1540s; steep rocky paths; a column of 16th-century Portuguese soldiers with matchlock firearms and supplies marches through difficult terrain, dramatic cloudy sky, photorealistic, no text.",
       "motion_prompt_en": "Wide side-angle tracking shot of soldiers climbing a rocky path; wind moves clothing and vegetation; natural mountain mist.",
       "character_refs": [],
       "seed": 1003,
-      "review": { "status": "draft" }
+      "review": {
+        "status": "draft"
+      }
     },
     {
-      "id": "shot_04", "scene_id": "scene_02", "duration_seconds": 7,
+      "id": "shot_04",
+      "scene_id": "scene_02",
+      "duration_seconds": 4.7,
       "purpose": "Empress Sabla Wangel leads the march",
       "image_prompt_en": "Empress Sabla Wangel rides a horse ahead of the column through highland mist, dignified and commanding, historically inspired 16th-century Ethiopian royal clothing and head covering (no fantasy crown), photorealistic, no text.",
       "motion_prompt_en": "Gradual reveal from the column to the rider ahead; cinematic tracking movement.",
-      "character_refs": ["empress_sabla_wangel"],
+      "character_refs": [
+        "empress_sabla_wangel"
+      ],
       "seed": 1004,
-      "review": { "status": "draft", "note": "Jewelled crown removed from the reference (user decision). Clothing is an artistic interpretation based on a secondhand 16th-century description. Awaiting visual review." }
+      "review": {
+        "status": "draft",
+        "note": "Jewelled crown removed from the reference (user decision). Clothing is an artistic interpretation based on a secondhand 16th-century description. Awaiting visual review."
+      }
     },
     {
-      "id": "shot_05", "scene_id": "scene_03", "duration_seconds": 7.5,
+      "id": "shot_05",
+      "scene_id": "scene_03",
+      "duration_seconds": 5.8,
       "purpose": "Rain and mud at the camp on Lake Hashenge",
       "image_prompt_en": "Dramatic historical view of the Ethiopian highlands near Lake Hashenge during the rainy season; cold mist; a temporary Portuguese camp with period tents on muddy ground; photorealistic, no text.",
       "motion_prompt_en": "Aerial establishing shot descending toward the camp; rain falls on tents; moving fog; slow push-in.",
       "character_refs": [],
       "seed": 1005,
-      "review": { "status": "draft" }
+      "review": {
+        "status": "draft"
+      }
     },
     {
-      "id": "shot_06", "scene_id": "scene_03", "duration_seconds": 7,
+      "id": "shot_06",
+      "scene_id": "scene_03",
+      "duration_seconds": 5.7,
       "purpose": "The opposing army gathers on the ridge",
       "image_prompt_en": "Distant ridge at dusk: Imam Ahmad Gragn's army forms in formation with Ottoman-supported matchlock musketeers, silhouettes against dark storm clouds, tense atmosphere, photorealistic, no text.",
       "motion_prompt_en": "Reveal the large army along the hills; slow cinematic movement; realistic rain.",
-      "character_refs": ["imam_ahmad_gragn"],
+      "character_refs": [
+        "imam_ahmad_gragn"
+      ],
       "seed": 1006,
-      "review": { "status": "draft", "note": "900 Ottoman Turkish musketeers is supported as one part of a larger force (about 2,900 musketeers in total). Narration wording needs user approval." }
+      "review": {
+        "status": "draft",
+        "note": "900 Ottoman Turkish musketeers is supported as one part of a larger force (about 2,900 musketeers in total). Narration wording needs user approval."
+      }
     },
     {
-      "id": "shot_07", "scene_id": "scene_04", "duration_seconds": 7.5,
+      "id": "shot_07",
+      "scene_id": "scene_04",
+      "duration_seconds": 5.6,
       "purpose": "Battle at Ofla: smoke and gunfire",
       "image_prompt_en": "Intense 16th-century battle on a muddy hillside at Ofla; matchlock smoke clouds; soldiers defend trenches against a larger army; no excessive gore; historically grounded weapons; photorealistic, no text.",
       "motion_prompt_en": "Wide battlefield shot as artillery fires; camera moves through smoke toward defensive positions; handheld movement.",
       "character_refs": [],
       "seed": 1007,
-      "review": { "status": "draft" }
+      "review": {
+        "status": "draft"
+      }
     },
     {
-      "id": "shot_08", "scene_id": "scene_04", "duration_seconds": 7,
+      "id": "shot_08",
+      "scene_id": "scene_04",
+      "duration_seconds": 5.5,
       "purpose": "Cristóvão directs his troops and is wounded",
       "image_prompt_en": "Cristóvão da Gama commands his troops from the front in Portuguese armour amid smoke and mud, clutching his injured arm, dramatic lighting, historically grounded, photorealistic, no text.",
       "motion_prompt_en": "Camera holds on the commander, then a brief dramatic moment as he is wounded; smoke and dust drift.",
-      "character_refs": ["cristovao_da_gama"],
+      "character_refs": [
+        "cristovao_da_gama"
+      ],
       "seed": 1008,
-      "review": { "status": "draft" }
+      "review": {
+        "status": "draft"
+      }
     },
     {
-      "id": "shot_09", "scene_id": "scene_05", "duration_seconds": 7.5,
+      "id": "shot_09",
+      "scene_id": "scene_05",
+      "duration_seconds": 2.6,
       "purpose": "Wounded Cristóvão brought before Gragn in a dark woodland",
       "image_prompt_en": "Dark highland woodland in 1542; wounded Cristóvão da Gama with an injured arm stands upright before Imam Ahmad Gragn; armed guards nearby; dramatic light through trees; respectful, no graphic violence, photorealistic, no text.",
       "motion_prompt_en": "Slow camera move toward Cristóvão; close-up of his determined face; reaction shot of Gragn; subtle wind.",
-      "character_refs": ["cristovao_da_gama", "imam_ahmad_gragn"],
+      "character_refs": [
+        "cristovao_da_gama",
+        "imam_ahmad_gragn"
+      ],
       "seed": 1009,
-      "review": { "status": "draft", "note": "Capture and execution are supported by sources (executed by Gragn after Wofla, late August 1542). The 'refused to renounce his faith' claim in the narration is not supported by the sources checked; needs user approval." }
+      "review": {
+        "status": "draft",
+        "note": "Capture and execution are supported by sources (executed by Gragn after Wofla, late August 1542). The 'refused to renounce his faith' claim in the narration is not supported by the sources checked; needs user approval."
+      }
     },
     {
-      "id": "shot_10", "scene_id": "scene_05", "duration_seconds": 7,
+      "id": "shot_10",
+      "scene_id": "scene_05",
+      "duration_seconds": 2.6,
       "purpose": "Symbolic ending of the scene through shadow",
       "image_prompt_en": "Symbolic silhouette of a figure behind trees in deep shadow, dramatic natural light, restrained colour, solemn mood, no graphic violence, photorealistic, no text.",
       "motion_prompt_en": "Slow fade into the silhouette behind trees; subtle wind and dramatic shadows.",
       "character_refs": [],
       "seed": 1010,
-      "review": { "status": "draft" }
+      "review": {
+        "status": "draft"
+      }
     },
     {
-      "id": "shot_11", "scene_id": "scene_06", "duration_seconds": 7.5,
+      "id": "shot_11",
+      "scene_id": "scene_06",
+      "duration_seconds": 5.5,
       "purpose": "Surviving Portuguese soldiers join Emperor Gelawdewos's army",
       "image_prompt_en": "Surviving Portuguese and Ethiopian soldiers stand together in a highland landscape in 1543, historically grounded 16th-century clothing and weapons, determined and united, photorealistic, no text.",
       "motion_prompt_en": "Medium-wide shot moving slowly across the assembled soldiers; show unity.",
       "character_refs": [],
       "seed": 1011,
-      "review": { "status": "draft" }
+      "review": {
+        "status": "draft"
+      }
     },
     {
-      "id": "shot_12", "scene_id": "scene_06", "duration_seconds": 7,
+      "id": "shot_12",
+      "scene_id": "scene_06",
+      "duration_seconds": 5.3,
       "purpose": "Sunrise over the highlands near Wayna Daga",
       "image_prompt_en": "Wide dramatic sunrise over the Ethiopian Highlands near Wayna Daga; warm golden light over green valleys; united army advancing across the landscape; photorealistic, no text.",
       "motion_prompt_en": "Camera rises above the landscape as the army advances toward the horizon; slow fade to black.",
       "character_refs": [],
       "seed": 1012,
-      "review": { "status": "draft", "note": "Timing supported: Wayna Daga about 21 Feb 1543, about six months after Wofla (28 Aug 1542)." }
+      "review": {
+        "status": "draft",
+        "note": "Timing supported: Wayna Daga about 21 Feb 1543, about six months after Wofla (28 Aug 1542)."
+      }
     }
   ],
   "end_card": {

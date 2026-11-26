@@ -96,14 +96,12 @@ def test_large_source_is_scaled_down_to_target():
 
 
 def test_head_top_sits_just_above_the_horizon_whatever_the_size():
-    from pipeline.composite_prototype import HEAD_ABOVE_HORIZON, composite_at_horizon
-    from pipeline.composite_prototype import cropped_to_figure
-    char = solid_rgba(400, 700)
-    land = Image.new("RGB", (1920, 1080), (60, 90, 60))
-    for visible in (0.12, 0.08):
-        out = composite_at_horizon(char, land, visible, horizon_fraction=0.5)
-        assert out.size == TARGET_SIZE
-    # The head-top offset is a fixed fraction of the visible height, so distance (size) changes only the scale.
+    from pipeline.composite_prototype import HEAD_ABOVE_HORIZON, horizon_geometry
+    for visible in (0.12, 0.08, 0.05):
+        g = horizon_geometry(visible, 0.5)
+        assert g["top"] == round(0.5 * 720 - HEAD_ABOVE_HORIZON * g["visible_h"])
+        assert g["waist_y"] == g["top"] + g["visible_h"]
+        assert g["feet_y"] > g["waist_y"]  # the inferred feet are always below the cut-out's waist
     assert 0.2 < HEAD_ABOVE_HORIZON < 0.3
 
 
@@ -136,27 +134,47 @@ def test_distant_figure_over_water_is_rejected():
         composite_at_horizon(solid_rgba(400, 700), img, 0.05, 0.47, landscape_name="synthetic")
 
 
-def test_distant_figure_on_land_is_accepted():
-    from pipeline.composite_prototype import composite_at_horizon
-    img = Image.new("RGB", (1280, 720), (60, 180, 60))  # all land
-    out = composite_at_horizon(solid_rgba(400, 700), img, 0.05, 0.47, landscape_name="synthetic")
-    assert out.size == TARGET_SIZE
-
-
-def test_escarpment_distant_placement_is_disabled_by_policy():
+def test_distant_waist_up_figure_is_rejected_for_visible_lower_body():
+    # FAIL-05 regression: on land, a distant waist-up figure still shows a gap where its legs would be.
     from pipeline.composite_prototype import composite_at_horizon
     from pipeline.land_mask import PlacementRejected
     import pytest as _pytest
-    img = Image.new("RGB", (1280, 720), (60, 180, 60))  # land, but the policy still forbids distant figures
-    with _pytest.raises(PlacementRejected, match="disabled"):
-        composite_at_horizon(solid_rgba(400, 700), img, 0.05, 0.40, landscape_name="tigray_escarpment")
+    img = Image.new("RGB", (1280, 720), (60, 180, 60))  # all land
+    for visible in (0.12, 0.08, 0.05):
+        with _pytest.raises(PlacementRejected, match="missing lower body would be visible"):
+            composite_at_horizon(solid_rgba(400, 700), img, visible, 0.47, landscape_name="synthetic")
 
 
-def test_close_figure_is_not_blocked_by_the_escarpment_policy():
-    from pipeline.composite_prototype import composite_at_horizon
+def test_documented_occluder_covering_the_gap_allows_the_placement(monkeypatch):
+    from pipeline import composite_prototype as cp
+    monkeypatch.setitem(cp.LOWER_BODY_OCCLUDERS, "synthetic_wall",
+                        [("test wall across the lower frame", (0, 300, 1280, 720))])
     img = Image.new("RGB", (1280, 720), (60, 180, 60))
-    out = composite_at_horizon(solid_rgba(400, 700), img, 0.12, 0.40, landscape_name="tigray_escarpment")
+    out = cp.composite_at_horizon(solid_rgba(400, 700), img, 0.08, 0.47, landscape_name="synthetic_wall")
     assert out.size == TARGET_SIZE
+
+
+def test_occluder_that_only_partly_covers_the_gap_is_not_enough(monkeypatch):
+    from pipeline import composite_prototype as cp
+    from pipeline.land_mask import PlacementRejected
+    import pytest as _pytest
+    monkeypatch.setitem(cp.LOWER_BODY_OCCLUDERS, "synthetic_bush",
+                        [("small bush to one side", (0, 300, 200, 720))])
+    img = Image.new("RGB", (1280, 720), (60, 180, 60))
+    with _pytest.raises(PlacementRejected):
+        cp.composite_at_horizon(solid_rgba(400, 700), img, 0.08, 0.47, landscape_name="synthetic_bush")
+
+
+def test_close_up_with_waist_at_frame_edge_is_accepted_and_draws_no_shadow(monkeypatch):
+    from pipeline import composite_prototype as cp
+    calls = []
+    monkeypatch.setattr(cp, "ground_shadow", lambda *a, **k: calls.append(a) or Image.new("L", (1280, 720), 0))
+    img = Image.new("RGB", (1280, 720), (60, 180, 60))
+    g = cp.horizon_geometry(0.75, 0.47)
+    assert g["waist_y"] >= 720  # nothing below the waist is on screen
+    out = cp.composite_at_horizon(solid_rgba(400, 700), img, 0.75, 0.47, landscape_name="synthetic")
+    assert out.size == TARGET_SIZE
+    assert calls == []  # no ground shadow for a waist-up horizon placement
 
 
 def test_land_mask_separates_green_fields_from_pale_water():

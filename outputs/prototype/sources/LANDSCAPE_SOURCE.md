@@ -8,33 +8,43 @@ Every published composite that uses one of these images must include: the origin
 - Licence: CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0
 - Original size: 712 x 469 px. Below 1920 px, so it is a low-resolution baseline only.
 
-## 2. gheralta_02_cc_by_sa_3.0.jpg
-- Original: Landscape in Gheralta Massif 02, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Landscape_in_Gheralta_Massif_02.jpg
-- Author: Bernard Gagnon.
-- Licence: Creative Commons Attribution-Share Alike 3.0 Unported (also offered under 2.5, 2.0 and 1.0 Generic), https://creativecommons.org/licenses/by-sa/3.0
-- Original size: 2993 x 2076 px.
+## Verification record (SHA-256 of the original file)
 
-## 3. gheralta_01_cc_by_sa_3.0.jpg
-- Original: Landscape in Gheralta Massif 01, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Landscape_in_Gheralta_Massif_01.jpg
-- Author: Bernard Gagnon.
-- Licence: Creative Commons Attribution-Share Alike 3.0 Unported (also offered under 2.5, 2.0 and 1.0 Generic), https://creativecommons.org/licenses/by-sa/3.0
-- Original size: 3511 x 1080 px (panoramic; cropped to 16:9 for use).
-
-## 4. tigray_escarpment_cc_by_sa_2.0.jpg
-- Original: Tigray Escarpment, Ethiopia (9798417064), Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Tigray_Escarpment,_Ethiopia_(9798417064).jpg
-- Author: Rod Waddington from Kergunyah, Australia.
-- Licence: Creative Commons Attribution-Share Alike 2.0 Generic, https://creativecommons.org/licenses/by-sa/2.0
-- Original size: 6016 x 4016 px.
-
-## Verification record (SHA-256 of the original files)
-
-These four originals are kept locally in `outputs/prototype/sources/` and are NOT tracked in ordinary Git history (`outputs/` is git-ignored). Keep them for reproducibility. If a version-controlled copy is needed later, use Git LFS.
+The original is kept locally in `outputs/prototype/sources/` and is NOT tracked in ordinary Git history (`outputs/` is git-ignored). Keep it for reproducibility. If a version-controlled copy is needed later, use Git LFS.
 
 | File | Size (bytes) | SHA-256 |
 |---|---|---|
 | lake_hashenge_cc_by_sa_3.0.jpg | 48112 | bd75a3d110d19fe813525110221636b55cb051cd14af44a472274b439f9a5966 |
-| gheralta_02_cc_by_sa_3.0.jpg | 1085049 | 1fe0d0a0583ab9640ed45e364cae0f8c912fccc4dcdd749b0efdac536612c719 |
-| gheralta_01_cc_by_sa_3.0.jpg | 547014 | d571e69c65a90a2c1fa4127068ec698acdba9e5600d6b3110fdd68d9854437ce |
-| tigray_escarpment_cc_by_sa_2.0.jpg | 1336637 | 17e13669c969ce49a9c517a28c2343a33aba0a51c52a7a236e90ab8746c9aa04 |
 
 Note: `lake_hashenge_cc_by_sa_3.0.jpg` and its source record were force-added in commit `5ff9931`, before this decision. They are 48 KB. Removing them from history would require rewriting commits, which has not been done. They are not force-added from now on.
+
+## 2. gira_kahsu_film_adjusted.jpg (ግራ ካሕሱ / Gira Kahsu)
+
+Used for Scene 2 (highland approach). Owner-supplied photograph of the exact Gira Kahsu climb (Alamata–Korem escarpment), adjusted for the provisional film.
+
+- Source file: `gira_kahsu_owner_supplied.jpg` (owner-provided; licence = project owner).
+- Adjusted file: `gira_kahsu_film_adjusted.jpg` via `pipeline/prepare_gira_kahsu.py`.
+- Adjustments: cinematic crop, softened modern road paint, warm heritage colour grade, soft vignette. The winding escarpment and Raya valley remain the same place.
+- Note: faint modern road geometry may still be visible; Stage 3 should prefer a period-safe plate or a carefully masked reconstruction.
+
+Previously trialled (kept for attribution, no longer used in Scene 2): `gira_kahsu_korem_ashenge_route_cc_by_sa_2.0.jpg` (Adam Jones, CC BY-SA 2.0, Wikimedia Commons).
+
+## 3. gragn_ahmed_film_adjusted.jpg (ግራኝ አህመድ)
+
+Used for Scene 5 (sacrifice / confrontation). Owner-supplied historical sketch of Imam Ahmad ibn Ibrahim (Gragn), adjusted for the provisional film.
+
+- Source file: `gragn_ahmed_owner_supplied.jpg` (owner-provided; licence = project owner).
+- Adjusted file: `gragn_ahmed_film_adjusted.jpg` via `pipeline/prepare_gragn.py`.
+- Adjustments: warm sepia grade, centered on a dark cinematic field for 16:9/9:16, soft vignette.
+- Presentation: dignified portrait only. No graphic execution imagery.
+- Label: artistic / historical illustration reference — not a verified contemporary portrait.
+
+## 4. hashenge_finale_film_16x9.jpg / hashenge_finale_film_9x16.jpg
+
+Used for Scene 6 (fruit of sacrifice / closing landscape). Owner-supplied lakeside Hashenge heritage image, prepared for PC and social formats.
+
+- Source file: `hashenge_finale_owner_supplied.jpg` (owner-provided; licence = project owner).
+- Adjusted via `pipeline/prepare_finale.py`: warm heritage grade, soft vignette.
+- `hashenge_finale_film_16x9.jpg`: 1920×1080 for PC / YouTube.
+- `hashenge_finale_film_9x16.jpg`: 1080×1920 for social / Reels / TikTok / Shorts.
+- Note: the source includes modern resort / clothing details. Treat as a contemporary heritage closing image, not a 1540s reconstruction.

@@ -1,39 +1,36 @@
 # Experiments
 
-## EXP-01: FLUX.2 klein 4B provider check (PENDING LIVE RUN)
+Each row is something that was actually run. Costs are estimates from published rates, recorded in `runs.jsonl`. The dashboard bill was not confirmed.
 
-- **Status:** code and tests are complete (87 passing, with mocked HTTP). **No live call has been made.** Credentials were not available when this was written.
-- **Hypothesis:** the Cloudflare FLUX.2 klein 4B endpoint accepts a text-only request at 720×1280 and 1280×720, and a reference-guided request with `input_image_0`, and returns images of the requested size.
-- **Change:** none. It is a provider check, not a tuning run. The run is capped at 4 sent calls, retries included, and each call is checked against the daily neuron limit first.
-- **Expected result:** the portrait and landscape outputs match the requested dimensions, and the reference request is accepted.
-- **Actual result:** not yet run.
-- **Evidence:** will be `outputs/experiments/keyframe_<UTC>/` (PNG, metadata JSON, `summary.json`) and the matching lines in `runs.jsonl`.
-- **Conclusion:** pending. Character consistency is **not** assumed. It must be judged from the images, with the reference shown next to each output.
+## EXP-01 Keyframe probe (FLUX.2 klein 4B)
 
-Entries below use this format. Each entry must describe a real run:
+- **Question:** Can one character reference keep a face stable across a portrait and a landscape?
+- **Change:** Four calls, seed 1008 for the shot and 7001 for the reference. Sizes 384×384, 720×1280, 720×1280 with the reference, 1280×720 with the reference.
+- **Result:** The first three attempts failed on SSL. The next attempt was refused by the provider's safety filter (HTTP 400, code 3030). A later run of the same four steps succeeded. Outputs are under `outputs/experiments/keyframe_20261126T153614Z/`. Latency on the successful calls was about 8–11 seconds.
+- **Decision:** Do not generate the whole film in one call. Keep a reference image and a per-shot prompt. Do not treat these frames as approved.
 
-```
-## EXP-NN: title
-Hypothesis:
-Change:
-Expected result:
-Actual result:
-Evidence: (path to outputs/ or logs/ file, runs.jsonl lines)
-Conclusion:
-```
+## EXP-02 Shot 8 historical prompt
 
-Planned experiments (proposals, not results):
+- **Question:** Does a plainer 1540s equipment description beat the earlier shot 8 wording, with the same reference and seed?
+- **Change:** Prompt only. Same character reference, seed 1008, both aspect ratios.
+- **Result:** Both calls succeeded (`shot8_historical_20261126T153948Z`). The costume is still not historically verified. `COSTUME_REFERENCES.md` says the buff coat, bandolier, and morion are not supported for the 1540s by the sources checked.
+- **Decision:** Prompt wording is not evidence. The composite prototype uses a licensed landscape and this generated figure only as a method test.
 
-1. Character consistency with and without an approved golden reference image.
-2. Image-to-video versus text-to-video for one scene.
-3. Amharic narration pacing: measured audio length against the 7 to 7.5 second shot length.
-4. Subtitle timing: one long subtitle per scene versus per-phrase subtitles.
-5. Cache invalidation: change one shot prompt and confirm only that shot and the export regenerate.
+## EXP-03 Ethiopian setting on the same character
 
-## EXP-02: shot 8 historical prompt (completed, 2 calls)
+- **Question:** Will a more specific Ethiopian battlefield prompt pass the provider and stay consistent with the reference?
+- **Result:** Two calls, both permanent refusals (HTTP 400, output flagged, code 3030). No image was saved. Logged in `runs.jsonl` at 15:41 and 15:43 UTC.
+- **Decision:** Stop. Do not keep retrying a refused prompt. A content refusal is permanent.
 
-- **Hypothesis:** a more specific 1540s Portuguese equipment description improves historical accuracy while keeping the character reference's face, hair and beard.
-- **Change:** prompt only, from the earlier shot 8 wording to a description with a plain open-faced morion, buff coat with breastplate, bandolier with powder flasks and cross-hilt sword, and no gems, crests or modern items. Same character reference (`keyframe_20261126T153614Z/character_reference.png`), same seed (1008), 720×1280 and 1280×720.
-- **Actual result:** both calls succeeded; actual sizes matched the requests; latency 6.92 s and 8.33 s; no content-safety rejection.
-- **Evidence:** `outputs/experiments/shot8_historical_20261126T153948Z/` (two PNGs, two metadata JSONs, `summary.json`), and the matching lines in `runs.jsonl`.
-- **Conclusion:** equipment is clearly more plausible for the 1540s (plain helmet, no gems, no modern items). Two limits remain. The landscape reads as a generic highland, not clearly Ethiopian. Character identity is only loosely similar to the reference: hair is hidden under the helmet, and the face doesn't match closely. The storyboard was not changed, and shot 8 remains `draft`.
+## EXP-04 Local composite, land, and light
+
+- **Question:** Can a generated figure be placed on a real Lake Hashenge photograph at a believable scale, on land, without a lighting mismatch?
+- **Change:** No API. U2Net and U2NetP masks, a horizon placement, a colour land mask, and a lighting match.
+- **Result:** Distant placement over water is rejected, including a waist-up figure that looked as if it were floating. The lighting trial was not good enough to approve. The Lake Hashenge mask is a colour heuristic, not a hand-reviewed polygon.
+- **Decision:** The provisional film may use the Lake Hashenge composite as a still. It is not the visual standard for the finished film.
+
+## EXP-05 Narration voice
+
+- **Question:** Does Gemini TTS (Charon) produce usable Amharic for scene 1 inside that scene's window?
+- **Result:** One call. 10.47 s WAV, latency 21.3 s, estimated $0.0024. It fits scene 1. Scenes 2–6 were generated later, one call each, and cached. Every take is `human_review=pending`. No native speaker has signed them off.
+- **Decision:** Keep the cache. Do not regenerate a scene whose text has not changed.

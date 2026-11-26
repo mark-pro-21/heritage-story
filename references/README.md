@@ -1,10 +1,5 @@
 # references/
 
-Reference images for character and location consistency. This folder is git-ignored on purpose.
+Local reference images for characters and places. This folder is git-ignored except for this note.
 
-Before any image goes here, record in ETHICS.md:
-- who the person or place depicts, and whether they are real;
-- the source and licence of the image;
-- whether the depicted person's family or community has given permission.
-
-Do not place AI-generated portraits of real historical people here as if they were authentic likenesses.
+Do not add a photograph of a living person, or treat an AI portrait as a real likeness, until `ETHICS.md` records who is depicted, the source, the licence, and permission.
